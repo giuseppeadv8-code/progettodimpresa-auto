@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T12:00:00Z",
+  "title": "Design System: Progetto d'Impresa · Automotive & servizi",
+  "extensions": {
+    "colorMeta": {
+      "nero-asfalto": { "role": "neutral", "displayName": "Nero asfalto", "canonical": "#0a0a0a", "cssVar": "--bg", "tonalRamp": ["#0a0a0a", "#141414", "#1c1c1c", "#2a2a2a", "#3a3a3a", "#6b6b6b", "#a3a3a3", "#f2f2f2"] },
+      "nero-carbone": { "role": "neutral", "displayName": "Nero carbone", "canonical": "#141414", "cssVar": "--surface", "tonalRamp": ["#0a0a0a", "#141414", "#1c1c1c", "#2a2a2a", "#3a3a3a", "#6b6b6b", "#a3a3a3", "#f2f2f2"] },
+      "grafite": { "role": "neutral", "displayName": "Grafite", "canonical": "#1c1c1c", "cssVar": "--card", "tonalRamp": ["#0a0a0a", "#141414", "#1c1c1c", "#2a2a2a", "#3a3a3a", "#6b6b6b", "#a3a3a3", "#f2f2f2"] },
+      "linea": { "role": "neutral", "displayName": "Linea", "canonical": "#2a2a2a", "cssVar": "--border", "tonalRamp": ["#0a0a0a", "#141414", "#1c1c1c", "#2a2a2a", "#3a3a3a", "#6b6b6b", "#a3a3a3", "#f2f2f2"] },
+      "linea-forte": { "role": "neutral", "displayName": "Linea forte", "canonical": "#3a3a3a", "cssVar": "--border-strong", "tonalRamp": ["#0a0a0a", "#141414", "#1c1c1c", "#2a2a2a", "#3a3a3a", "#6b6b6b", "#a3a3a3", "#f2f2f2"] },
+      "bianco-logo": { "role": "neutral", "displayName": "Bianco logo", "canonical": "#f2f2f2", "cssVar": "--text", "tonalRamp": ["#0a0a0a", "#141414", "#1c1c1c", "#2a2a2a", "#3a3a3a", "#6b6b6b", "#a3a3a3", "#f2f2f2"] },
+      "grigio": { "role": "neutral", "displayName": "Grigio", "canonical": "#a3a3a3", "cssVar": "--text-muted", "tonalRamp": ["#0a0a0a", "#141414", "#1c1c1c", "#2a2a2a", "#3a3a3a", "#6b6b6b", "#a3a3a3", "#f2f2f2"] },
+      "giallo-progetto": { "role": "primary", "displayName": "Giallo Progetto", "canonical": "#f1be0a", "cssVar": "--accent", "tonalRamp": ["oklch(25% 0.05 90)", "oklch(35% 0.08 90)", "oklch(48% 0.11 89)", "oklch(62% 0.14 88)", "oklch(74% 0.16 87)", "oklch(82% 0.17 87)", "oklch(90% 0.11 90)", "oklch(96% 0.05 92)"] },
+      "giallo-scuro": { "role": "primary", "displayName": "Giallo scuro", "canonical": "#d9a800", "cssVar": "--accent-hover", "tonalRamp": ["oklch(25% 0.05 88)", "oklch(35% 0.08 88)", "oklch(48% 0.11 87)", "oklch(62% 0.14 86)", "oklch(74% 0.16 85)", "oklch(82% 0.15 86)", "oklch(90% 0.10 88)", "oklch(96% 0.05 90)"] },
+      "verde-disponibile": { "role": "status", "displayName": "Verde disponibile", "canonical": "#3fb27f", "cssVar": "--ok", "tonalRamp": ["oklch(22% 0.04 160)", "oklch(32% 0.07 160)", "oklch(45% 0.10 160)", "oklch(58% 0.12 160)", "oklch(68% 0.13 160)", "oklch(78% 0.10 160)", "oklch(88% 0.06 160)", "oklch(95% 0.03 160)"] },
+      "grigio-venduta": { "role": "status", "displayName": "Grigio venduta", "canonical": "#6b6b6b", "cssVar": "--sold", "tonalRamp": ["#0a0a0a", "#141414", "#1c1c1c", "#2a2a2a", "#3a3a3a", "#6b6b6b", "#a3a3a3", "#f2f2f2"] },
+      "rosso-errore": { "role": "status", "displayName": "Rosso errore", "canonical": "#e5484d", "cssVar": "--error", "tonalRamp": ["oklch(22% 0.05 22)", "oklch(32% 0.09 22)", "oklch(45% 0.14 22)", "oklch(56% 0.18 22)", "oklch(63% 0.20 22)", "oklch(75% 0.13 22)", "oklch(87% 0.07 22)", "oklch(95% 0.03 22)"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Solo il titolo della home." },
+      "headline-lg": { "displayName": "Headline grande", "purpose": "Sezioni col messaggio di fondo (km, contatti); variante clamp(2rem,5vw,3rem) per i titoli di vetrina e contatti." },
+      "headline": { "displayName": "Headline", "purpose": "Titoli delle altre sezioni della home." },
+      "title": { "displayName": "Title", "purpose": "Sezioni della scheda auto e dell'admin." },
+      "title-auto": { "displayName": "Title auto", "purpose": "Nome dell'auto nelle card." },
+      "prezzo": { "displayName": "Prezzo", "purpose": "Prezzo nel riquadro della scheda, cifre tabellari." },
+      "body-lead": { "displayName": "Body lead", "purpose": "Paragrafi introduttivi e descrizione, 46-68 caratteri per riga." },
+      "body": { "displayName": "Body", "purpose": "Righe della bolla, navigazione, liste." },
+      "label": { "displayName": "Etichetta", "purpose": "Maiuscolo spaziato 0.2em, grigio: solo nomi di dati, campi e gruppi, mai occhiello." },
+      "firma": { "displayName": "Firma", "purpose": "Marchio in testo a tutta larghezza nel footer." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "colore", "value": "160ms ease-out", "purpose": "Transizioni di fondo, bordo e colore di pulsanti e campi (150-200 ms su card e righe)." },
+      { "name": "traccia", "value": "900ms cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "L'asse 'strada fatta' del righello si traccia da sinistra alla comparsa." },
+      { "name": "tacca", "value": "400ms ease-out, ritardo 300ms + 70ms per tacca", "purpose": "Le tacche del righello compaiono salendo di 4px, una dopo l'altra." },
+      { "name": "riduci-movimento", "value": "prefers-reduced-motion: durate 0.01ms", "purpose": "Tutte le animazioni e transizioni diventano immediate." }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "26rem" },
+      { "name": "sm", "value": "40rem" },
+      { "name": "lg", "value": "64rem" },
+      { "name": "contenitore-max", "value": "80rem" }
+    ],
+    "focus": { "value": "outline: 2px solid var(--accent); outline-offset: 3px (1px sui campi)", "purpose": "Anello di focus giallo su tutto." },
+    "brandPrecedence": "brand-asset/brand-guidelines.md e .claude/skills/progettodimpresa-brand vincono sulle guide generiche di Impeccable e frontend-design."
+  },
+  "components": [
+    {
+      "name": "Pulsante principale",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "L'azione principale, una per schermata: giallo con testo nero.",
+      "html": "<button class=\"ds-btn-primario\">Chiedi informazioni su questa auto</button>",
+      "css": ".ds-btn-primario { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0 1.25rem; border: none; border-radius: var(--radius, 6px); background: var(--accent, #f1be0a); color: var(--bg, #0a0a0a); font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 0.9375rem; line-height: 1.1; cursor: pointer; transition: background-color 160ms ease-out; } .ds-btn-primario:hover { background: var(--accent-hover, #d9a800); } .ds-btn-primario:focus-visible { outline: 2px solid var(--accent, #f1be0a); outline-offset: 3px; } .ds-btn-primario:disabled { opacity: 0.5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Pulsante secondario",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Azioni di supporto, WhatsApp compreso (con icona, mai verde pieno).",
+      "html": "<button class=\"ds-btn-secondario\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/></svg>Scrivi su WhatsApp</button>",
+      "css": ".ds-btn-secondario { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0 1.25rem; border: 1px solid var(--border-strong, #3a3a3a); border-radius: var(--radius, 6px); background: transparent; color: var(--text, #f2f2f2); font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 0.9375rem; line-height: 1.1; cursor: pointer; transition: background-color 160ms ease-out, border-color 160ms ease-out; } .ds-btn-secondario:hover { border-color: var(--text-muted, #a3a3a3); background: var(--surface, #141414); } .ds-btn-secondario:focus-visible { outline: 2px solid var(--accent, #f1be0a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Campo",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo dei form con etichetta in stile Label sopra; 48px, testo a 16px.",
+      "html": "<label class=\"ds-campo-wrap\"><span class=\"ds-etichetta\">Telefono</span><input class=\"ds-campo\" type=\"tel\" placeholder=\"333 123 4567\"></label>",
+      "css": ".ds-campo-wrap { display: block; font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; } .ds-etichetta { display: block; font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted, #a3a3a3); } .ds-campo { margin-top: 0.375rem; width: 100%; min-height: 3rem; padding: 0.75rem 0.875rem; border: 1px solid var(--border, #2a2a2a); border-radius: var(--radius, 6px); background: var(--card, #1c1c1c); color: var(--text, #f2f2f2); font: inherit; font-size: 1rem; caret-color: var(--accent, #f1be0a); transition: border-color 160ms ease-out; } .ds-campo::placeholder { color: var(--text-muted, #a3a3a3); opacity: 0.8; } .ds-campo:hover { border-color: var(--border-strong, #3a3a3a); } .ds-campo:focus-visible { outline: 2px solid var(--accent, #f1be0a); outline-offset: 1px; border-color: transparent; } .ds-campo[aria-invalid='true'] { border-color: var(--error, #e5484d); }"
+    },
+    {
+      "name": "Header",
+      "kind": "nav",
+      "refersTo": "header",
+      "description": "Header fisso: simbolo P (PNG, qui sostituito da un riquadro neutro) + scritta in testo, voci e WhatsApp secondario.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-logo\" href=\"#\"><span class=\"ds-logo-p\" aria-hidden=\"true\"></span><span class=\"ds-logo-testo\"><span class=\"ds-logo-nome\">Progettodimpresa</span><span class=\"ds-logo-sotto\">Automotive &amp; servizi</span></span></a><nav class=\"ds-nav\"><a href=\"#\">Auto</a><a href=\"#\">Contatti</a></nav></header>",
+      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 4rem; padding: 0 1.25rem; background: var(--bg, #0a0a0a); border-bottom: 1px solid var(--border, #2a2a2a); font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; } .ds-logo { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; } .ds-logo-p { width: 2.25rem; height: 2.25rem; border: 1px dashed var(--border-strong, #3a3a3a); border-radius: 4px; } .ds-logo-testo { display: flex; flex-direction: column; line-height: 1; } .ds-logo-nome { font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.01em; color: var(--text, #f2f2f2); } .ds-logo-sotto { margin-top: 0.375rem; font-size: 0.625rem; font-weight: 500; letter-spacing: 0.2em; color: var(--accent, #f1be0a); } .ds-nav { display: flex; gap: 0.25rem; } .ds-nav a { padding: 0.5rem 0.75rem; border-radius: 4px; font-size: 0.9375rem; font-weight: 500; color: var(--text, #f2f2f2); text-decoration: none; } .ds-nav a:hover { color: var(--accent, #f1be0a); } .ds-nav a:focus-visible { outline: 2px solid var(--accent, #f1be0a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Card auto",
+      "kind": "card",
+      "refersTo": "card-auto",
+      "description": "Card della vetrina, tutte uguali: foto 4:3, nome, fascia Anno/Km/Motore, fatto di manutenzione, prezzo in giallo.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-foto\"><span class=\"ds-ribasso\">Prezzo ribassato</span></div><div class=\"ds-card-corpo\"><h3 class=\"ds-card-nome\">Peugeot 3008</h3><p class=\"ds-card-versione\">1.5 BlueHDi Allure EAT8</p><dl class=\"ds-card-dati\"><div><dt>Anno</dt><dd>2019</dd></div><div><dt>Km</dt><dd>142.500</dd></div><div><dt>Motore</dt><dd>Diesel, aut.</dd></div></dl><p class=\"ds-card-fatto\">Distribuzione fatta a 120.500 km</p><div class=\"ds-card-piede\"><p class=\"ds-card-prezzo\">18.900 €</p><span class=\"ds-card-prima\">19.900 €</span></div></div></article>",
+      "css": ".ds-card { display: flex; flex-direction: column; max-width: 22rem; overflow: hidden; border: 1px solid var(--border, #2a2a2a); border-radius: 8px; background: var(--surface, #141414); color: var(--text, #f2f2f2); font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; transition: border-color 200ms; } .ds-card:hover { border-color: var(--border-strong, #3a3a3a); } .ds-card-foto { position: relative; aspect-ratio: 4 / 3; background: linear-gradient(to bottom, transparent 66%, var(--border, #2a2a2a) 66%, var(--border, #2a2a2a) calc(66% + 1px), transparent calc(66% + 1px)), var(--card, #1c1c1c); } .ds-ribasso { position: absolute; left: 0; bottom: 0.75rem; display: inline-flex; padding: 0.25rem 1rem 0.25rem 0.5rem; background: var(--accent, #f1be0a); color: var(--bg, #0a0a0a); font-size: 0.75rem; font-weight: 700; clip-path: polygon(0 0, 100% 0, calc(100% - 0.6rem) 100%, 0 100%); } .ds-card-corpo { padding: 1rem; } .ds-card-nome { margin: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.25; } .ds-card-versione { margin: 0.25rem 0 0; font-size: 0.875rem; color: var(--text-muted, #a3a3a3); } .ds-card-dati { display: grid; grid-template-columns: repeat(3, 1fr); margin: 1rem 0 0; border-top: 1px solid var(--border, #2a2a2a); border-bottom: 1px solid var(--border, #2a2a2a); font-size: 0.875rem; } .ds-card-dati div { padding: 0.625rem 0.5rem 0.625rem 0.75rem; } .ds-card-dati div:first-child { padding-left: 0; } .ds-card-dati div + div { border-left: 1px solid var(--border, #2a2a2a); } .ds-card-dati dt { font-size: 0.625rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted, #a3a3a3); } .ds-card-dati dd { margin: 0.25rem 0 0; font-weight: 500; font-variant-numeric: tabular-nums; } .ds-card-fatto { margin: 0.75rem 0 0; font-size: 0.875rem; color: var(--text-muted, #a3a3a3); } .ds-card-piede { display: flex; align-items: baseline; justify-content: space-between; padding-top: 1rem; } .ds-card-prezzo { margin: 0; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent, #f1be0a); } .ds-card-prima { font-size: 0.875rem; color: var(--text-muted, #a3a3a3); text-decoration: line-through; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Badge di stato",
+      "kind": "chip",
+      "refersTo": "badge-prenotata",
+      "description": "Stato sulla foto: Prenotata (contorno giallo) e Venduta (grigio pieno).",
+      "html": "<span class=\"ds-badge ds-badge-prenotata\">Prenotata</span> <span class=\"ds-badge ds-badge-venduta\">Venduta</span>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; padding: 0.25rem 0.5rem; border-radius: 4px; font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; font-size: 0.75rem; font-weight: 700; } .ds-badge-prenotata { border: 1px solid var(--accent, #f1be0a); background: var(--bg, #0a0a0a); color: var(--accent, #f1be0a); } .ds-badge-venduta { background: var(--sold, #6b6b6b); color: var(--text, #f2f2f2); }"
+    },
+    {
+      "name": "Registro interventi",
+      "kind": "custom",
+      "refersTo": "registro-interventi",
+      "description": "Componente firma: righello dei km con gli interventi e, sotto, la bolla di lavoro con voce, puntini guida, km e data.",
+      "html": "<div class=\"ds-registro\"><p class=\"ds-reg-stato\"><strong>Distribuzione e pompa dell'acqua</strong><span><em>120.500 km</em> · 03/2024 · 22.000 km fa</span></p><div class=\"ds-righello\"><span class=\"ds-asse\"></span><span class=\"ds-strada\" style=\"width:88%\"></span><button class=\"ds-tacca\" style=\"left:30%\" aria-label=\"Tagliando\"></button><button class=\"ds-tacca ds-attiva\" style=\"left:62%\" aria-pressed=\"true\" aria-label=\"Distribuzione\"></button><span class=\"ds-oggi\" style=\"left:88%\"></span></div><ol class=\"ds-bolla\"><li class=\"ds-riga\"><span>Tagliando</span><span class=\"ds-guida\"></span><span class=\"ds-km\">98.000 km</span><span class=\"ds-data\">05/2022</span></li><li class=\"ds-riga ds-riga-attiva\"><span>Distribuzione e pompa dell'acqua</span><span class=\"ds-guida\"></span><span class=\"ds-km\">120.500 km</span><span class=\"ds-data\">03/2024</span></li></ol></div>",
+      "css": ".ds-registro { max-width: 36rem; padding: 1.25rem; border: 1px solid var(--border, #2a2a2a); border-radius: 8px; background: var(--surface, #141414); color: var(--text, #f2f2f2); font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; } .ds-reg-stato { display: flex; flex-direction: column; gap: 0.125rem; margin: 0; font-size: 0.875rem; color: var(--text-muted, #a3a3a3); font-variant-numeric: tabular-nums; } .ds-reg-stato strong { font-size: 0.9375rem; color: var(--text, #f2f2f2); } .ds-reg-stato em { font-style: normal; color: var(--accent, #f1be0a); } .ds-righello { position: relative; height: 3rem; margin-top: 0.75rem; } .ds-asse { position: absolute; left: 0; right: 0; top: 1.25rem; height: 1px; background: var(--border-strong, #3a3a3a); } .ds-strada { position: absolute; left: 0; top: 1.1875rem; height: 3px; border-radius: 9999px; background: var(--text, #f2f2f2); transform-origin: left; animation: ds-traccia 900ms cubic-bezier(0.16, 1, 0.3, 1) both; } .ds-tacca { position: absolute; top: 0.5rem; width: 3px; height: 1.125rem; padding: 0; border: none; border-radius: 9999px; background: var(--text, #f2f2f2); transform: translateX(-50%); cursor: pointer; transition: height 200ms, background-color 200ms; } .ds-tacca:hover, .ds-tacca.ds-attiva { background: var(--accent, #f1be0a); } .ds-tacca.ds-attiva { height: 1.5rem; } .ds-tacca:focus-visible { outline: 2px solid var(--accent, #f1be0a); outline-offset: 3px; } .ds-oggi { position: absolute; top: 0.9375rem; width: 0.75rem; height: 0.75rem; border: 2px solid var(--bg, #0a0a0a); border-radius: 9999px; background: var(--text, #f2f2f2); box-shadow: 0 0 0 2px var(--text, #f2f2f2); transform: translateX(-50%); } .ds-bolla { list-style: none; margin: 1rem 0 0; padding: 0; border-top: 1px solid var(--border, #2a2a2a); } .ds-riga { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.75rem 0.25rem; border-bottom: 1px solid var(--border, #2a2a2a); font-size: 0.9375rem; transition: background-color 150ms; } .ds-riga:hover { background: var(--surface, #141414); } .ds-riga-attiva, .ds-riga-attiva:hover { background: var(--card, #1c1c1c); } .ds-guida { flex: 1 1 auto; min-width: 1rem; align-self: end; margin-bottom: 0.35em; border-bottom: 1px dotted var(--border-strong, #3a3a3a); } .ds-km { flex-shrink: 0; font-weight: 500; font-variant-numeric: tabular-nums; } .ds-riga-attiva .ds-km { color: var(--accent, #f1be0a); } .ds-data { flex-shrink: 0; width: 4.5rem; text-align: right; font-size: 0.875rem; color: var(--text-muted, #a3a3a3); font-variant-numeric: tabular-nums; } @keyframes ds-traccia { from { transform: scaleX(0); } to { transform: scaleX(1); } } @media (prefers-reduced-motion: reduce) { .ds-strada { animation: none; } }"
+    },
+    {
+      "name": "Segnaposto foto",
+      "kind": "custom",
+      "refersTo": "foto-segnaposto",
+      "description": "Foto 4:3 mancante: linea d'orizzonte al 66%, sagoma a tratto, didascalia con l'inquadratura da scattare.",
+      "html": "<div class=\"ds-foto-vuota\" role=\"img\" aria-label=\"Foto non ancora caricata\"><svg class=\"ds-sagoma\" viewBox=\"0 0 200 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M6 58V24q0-10 10-10l102-1q10 0 16 7l16 14 34 4q10 2 12 10v10q0 2-4 2h-20a16 16 0 0 0-32 0H62a16 16 0 0 0-32 0H10q-4 0-4-2Z\"/><circle cx=\"46\" cy=\"60\" r=\"13\"/><circle cx=\"156\" cy=\"60\" r=\"13\"/></svg><p class=\"ds-foto-didascalia\">Foto in arrivo · 3/4 anteriore destro</p></div>",
+      "css": ".ds-foto-vuota { position: relative; aspect-ratio: 4 / 3; max-width: 24rem; overflow: hidden; border-radius: 8px; background: var(--card, #1c1c1c); font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; } .ds-foto-vuota::before { content: ''; position: absolute; left: 0; right: 0; top: 66%; height: 1px; background: var(--border, #2a2a2a); } .ds-sagoma { position: absolute; left: 50%; bottom: 33%; width: 62%; transform: translateX(-50%); color: var(--border-strong, #3a3a3a); } .ds-foto-didascalia { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 0 0.75rem 0.625rem; font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted, #a3a3a3); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La bolla di lavoro d'officina",
+    "overview": "Ogni auto è presentata come un foglio di officina compilato bene: righe sottili come i quadretti di un modulo, cifre tabellari allineate, puntini guida tra la voce e i km, e un righello dei km che mostra dove sono stati fatti gli interventi. Il tono è sobrio e tecnico, da officina curata e non da salone di lusso: il fondo è nero asfalto, il testo bianco logo, e le foto delle auto sono l'unica cosa colorata della pagina.\n\nLa densità è media e ordinata. Le superfici sono piatte; la profondità si ottiene con tre neri a gradini (sfondo, superficie, grafite) e con bordi da 1 px. Il giallo Progetto è raro: una sola massa gialla per schermata, l'azione principale oppure il prezzo nelle card della vetrina. L'unico movimento della pagina è il righello che si traccia alla comparsa.\n\nIl sito rifiuta il salone patinato: niente hero con l'auto da sogno, niente slogan, niente card fatte solo di foto e prezzo. Ogni card porta anno, km, motore e il fatto di manutenzione più importante.",
+    "keyCharacteristics": [
+      "Fondo scuro a tre livelli, bordi sottili `#2A2A2A`, nessuna ombra.",
+      "Un solo font (Plus Jakarta Sans 400/500/700), titoli stretti con tracking negativo, cifre sempre tabellari.",
+      "Giallo come segnale unico: azione principale o prezzo, più piccoli indicatori di stato attivo.",
+      "Raggi piccoli (4–8 px), come i tagli netti del logo; una sola diagonale, sull'etichetta \"Prezzo ribassato\".",
+      "Il registro degli interventi (righello dei km + righe della bolla) è il componente firma.",
+      "Mobile first: barra fissa in basso con prezzo e azione sulla scheda, campi da 48 px, admin pensata per il telefono."
+    ],
+    "rules": [
+      { "name": "The Un Solo Giallo Rule", "body": "Per schermata c'è una sola massa gialla: il pulsante principale oppure il prezzo nelle card. Dove il pulsante è giallo (riquadro della scheda, barra fissa), il prezzo è bianco. Gli indicatori di stato attivo (una tacca, una cifra, un bordo di 2 px) possono essere gialli perché il brand prevede \"icone attive\", ma non diventano mai superfici.", "section": "colors" },
+      { "name": "The Mai Bianco sul Giallo Rule", "body": "Sul giallo il testo è sempre nero asfalto (11,4:1). Bianco su giallo è 1,7:1 ed è vietato.", "section": "colors" },
+      { "name": "The Segnaposto Visibile Rule", "body": "Un contenuto che manca (indirizzo, P.IVA, numero WhatsApp, recensioni Google) si mostra con un bordo tratteggiato giallo al 50–60% e il testo giallo, così si vede subito cosa va sostituito. È un segnale temporaneo e sparisce quando arriva il dato vero.", "section": "colors" },
+      { "name": "The Etichetta Solo per i Dati Rule", "body": "Il maiuscolo spaziato (stile \"Automotive & servizi\") dà il nome a un dato, a un campo o a un gruppo di voci. Non sta mai sopra un titolo come occhiello e non introduce una sezione.", "section": "typography" },
+      { "name": "The Cifre Tabellari Rule", "body": "Prezzi, km, anni, conteggi e date usano sempre `tabular-nums`, così le colonne restano allineate come su un modulo. I numeri si formattano solo nell'interfaccia (`12.900 €`, `148.000 km`).", "section": "typography" },
+      { "name": "The Un Solo Font Rule", "body": "Plus Jakarta Sans è fissata dal brand e non si sostituisce né si affianca a un secondo carattere, anche se una guida generica suggerisce un font display diverso.", "section": "typography" },
+      { "name": "The Piatto con i Gradini Rule", "body": "Niente `box-shadow` né bagliori: per staccare un elemento si sale di un gradino di nero o si rinforza il bordo. Il bagliore giallo del logo originale non entra nel sito.", "section": "elevation" },
+      { "name": "The Una Sola Diagonale Rule", "body": "Il taglio obliquo della P compare solo sull'etichetta \"Prezzo ribassato\" (lato destro tagliato di 0.6rem). Non si ripete su altri elementi.", "section": "shapes" },
+      { "name": "The P Non Si Ridisegna Rule", "body": "Il simbolo è un PNG ritagliato dal JPG originale (`public/brand/simbolo-p.png`), affiancato dalla scritta \"Progettodimpresa\" in testo. Non si ricostruisce la P in SVG o CSS e il tratto giallo non si stacca dal simbolo. Il marchio grande del footer è testo, non un disegno del logo.", "section": "shapes" }
+    ],
+    "dos": [
+      "**Do** usare solo i token di `app/globals.css` nei componenti: niente hex scritti a mano.",
+      "**Do** tenere il giallo su una sola massa per schermata: pulsante principale, oppure prezzo nelle card della vetrina.",
+      "**Do** mettere testo nero asfalto su ogni fondo giallo.",
+      "**Do** scrivere ogni cifra con `tabular-nums` e allinearla a destra nelle righe della bolla.",
+      "**Do** separare con bordi da 1 px `#2A2A2A` e staccare con i gradini di nero, mai con le ombre.",
+      "**Do** tenere i raggi tra 4 e 8 px.",
+      "**Do** mostrare i contenuti mancanti con il segnaposto tratteggiato giallo, mai con dati inventati.",
+      "**Do** dare ai bersagli tattili almeno 44 px e ai campi 48 px con testo a 16 px."
+    ],
+    "donts": [
+      "**Don't** usare le etichette spaziate in maiuscolo come occhiello sopra un titolo: servono solo a nominare dati, campi e gruppi.",
+      "**Don't** sostituire o affiancare Plus Jakarta Sans con un altro font.",
+      "**Don't** ridisegnare la P del logo, staccarne il tratto giallo o aggiungere al logo ombre, contorni e bagliori.",
+      "**Don't** usare il taglio diagonale fuori dall'etichetta \"Prezzo ribassato\".",
+      "**Don't** mettere testo bianco sul giallo.",
+      "**Don't** colorare sfondi o usare foto stock: le auto sono l'unica cosa colorata della pagina.",
+      "**Don't** fare il pulsante WhatsApp verde pieno: è un pulsante secondario con l'icona.",
+      "**Don't** aggiungere animazioni oltre alla comparsa del righello e alle transizioni di colore da 150–200 ms."
+    ]
+  }
+}

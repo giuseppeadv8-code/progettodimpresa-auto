@@ -1,0 +1,331 @@
+@import "tailwindcss";
+
+/*
+ * Token del brand Progetto d'Impresa (skill progettodimpresa-brand, brand-asset/brand-guidelines.md).
+ * Nei componenti si usano solo questi token: niente hex scritti a mano.
+ */
+:root {
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --card: #1c1c1c;
+  --border: #2a2a2a;
+  --border-strong: #3a3a3a;
+  --text: #f2f2f2;
+  --text-muted: #a3a3a3;
+  --accent: #f1be0a;
+  --accent-hover: #d9a800;
+  --ok: #3fb27f;
+  --sold: #6b6b6b;
+  --error: #e5484d;
+  --radius: 6px;
+  /* altezza del taglio diagonale in fondo alla foto della hero */
+  --taglio: 2.25rem;
+  /* giallo usato come TESTO (link, km attivi, segnaposto): su fondo scuro è il giallo pieno */
+  --accent-testo: var(--accent);
+  /* colore dei prezzi nelle card: giallo su scuro, nero su chiaro */
+  --prezzo: var(--accent);
+  /* costanti che non cambiano tra sezioni chiare e scure (testo sui riempimenti gialli o grigi) */
+  --nero: #0a0a0a;
+  --bianco: #f2f2f2;
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --taglio: 4.5rem;
+  }
+}
+
+/*
+ * Sezioni chiare, come nella reference: si alternano a quelle nere.
+ * Ridefiniscono i token, quindi card, campi e testi si adattano da soli.
+ * Il giallo come testo su bianco non si legge (1,7:1): qui diventa senape scuro (5,2:1) o nero.
+ */
+.chiaro {
+  --bg: #f4f4f2;
+  --surface: #ffffff;
+  --card: #ebebe8;
+  --border: #dcdcd8;
+  --border-strong: #c4c4bf;
+  --text: #0a0a0a;
+  --text-muted: #55554f;
+  --accent-testo: #8a6800;
+  --prezzo: #0a0a0a;
+  --sold: #6b6b6b;
+  background: var(--bg);
+  color: var(--text);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-testo: var(--accent-testo);
+  --color-prezzo: var(--prezzo);
+  --color-nero: var(--nero);
+  --color-bianco: var(--bianco);
+  --color-ok: var(--ok);
+  --color-sold: var(--sold);
+  --color-error: var(--error);
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 4px;
+  --radius-DEFAULT: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: 8px;
+
+  --tracking-etichetta: 0.2em;
+
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+    scroll-padding-bottom: 5.5rem; /* barra fissa in basso su telefono */
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01" off;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: color-mix(in srgb, var(--accent) 20%, transparent);
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--nero);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-testo);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  input,
+  select,
+  textarea {
+    caret-color: var(--accent);
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  html {
+    scrollbar-color: var(--border-strong) var(--bg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Etichetta nello stile del sottotitolo "Automotive & servizi": solo per dati e voci, mai come occhiello. */
+  .etichetta {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: var(--tracking-etichetta);
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .cifre {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  /* Puntini guida della bolla di lavoro, tra la voce e i km. */
+  .guida {
+    flex: 1 1 auto;
+    min-width: 1rem;
+    align-self: end;
+    margin-bottom: 0.35em;
+    border-bottom: 1px dotted var(--border-strong);
+  }
+
+  /* Taglio diagonale della P: sull'etichetta "Prezzo ribassato"... */
+  .taglio-p {
+    clip-path: polygon(0 0, 100% 0, calc(100% - 0.6rem) 100%, 0 100%);
+    padding-right: 1rem;
+  }
+
+  /* ...e sul bordo inferiore della foto della hero: sale verso destra come il tratto giallo della P. */
+  .taglio-sezione {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--taglio)), 0 100%);
+  }
+
+  .pulsante {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0 1.25rem;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.1;
+    text-align: center;
+    transition:
+      background-color 160ms ease-out,
+      border-color 160ms ease-out,
+      color 160ms ease-out;
+    touch-action: manipulation;
+  }
+  .pulsante:disabled,
+  .pulsante[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .pulsante-primario {
+    background: var(--accent);
+    color: var(--nero);
+  }
+  .pulsante-primario:hover:not(:disabled) {
+    background: var(--accent-hover);
+  }
+
+  .pulsante-secondario {
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    background: transparent;
+  }
+  .pulsante-secondario:hover:not(:disabled) {
+    border-color: var(--text-muted);
+    background: var(--surface);
+  }
+
+  .campo {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 0.875rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 1rem; /* 16px: niente zoom automatico su iPhone */
+    transition: border-color 160ms ease-out;
+  }
+  .campo::placeholder {
+    color: var(--text-muted);
+    opacity: 0.8;
+  }
+  .campo:hover {
+    border-color: var(--border-strong);
+  }
+  .campo:focus-visible {
+    outline: 2px solid var(--accent-testo);
+    outline-offset: 1px;
+    border-color: transparent;
+  }
+  .campo[aria-invalid="true"] {
+    border-color: var(--error);
+  }
+
+  select.campo {
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a3a3a3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.875rem center;
+  }
+
+  .contenitore {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 64rem) {
+    .contenitore {
+      padding-inline: 2.5rem;
+    }
+  }
+}
+
+/* Comparsa del righello: l'unico momento animato della pagina. */
+@keyframes traccia {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes tacca {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hero: ogni parola sale di poco al caricamento. Solo spostamento: il testo è leggibile da subito
+   (niente opacità né sfocatura, che ritardano la lettura col 4G). Si ferma con "movimento ridotto". */
+@keyframes parola {
+  from {
+    transform: translateY(0.22em);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Hero: la foto parte appena più grande e si assesta, insieme alle parole del titolo. */
+@keyframes assesta {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Striscia delle marche: due copie della lista scorrono insieme, senza salti. */
+@keyframes scorri {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}

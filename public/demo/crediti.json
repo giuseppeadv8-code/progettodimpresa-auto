@@ -1,0 +1,240 @@
+{
+ "a1": [
+  {
+   "file": "/demo/a1-ant_dx.webp",
+   "chiave": "ant_dx",
+   "larghezza": 1600,
+   "altezza": 1200,
+   "autore": "Damian B Oh",
+   "licenza": "CC BY-SA 4.0",
+   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Audi_A1_Sportback_8X_FL_Floret_Silver_(3).jpg",
+   "adattamento": "ritagliato"
+  },
+  {
+   "file": "/demo/a1-frontale.webp",
+   "chiave": "frontale",
+   "larghezza": 1600,
+   "altezza": 1200,
+   "autore": "Damian B Oh",
+   "licenza": "CC BY-SA 4.0",
+   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Audi_A1_Sportback_8X_FL_Floret_Silver_(2).jpg",
+   "adattamento": "ritagliato"
+  },
+  {
+   "file": "/demo/a1-post_dx.webp",
+   "chiave": "post_dx",
+   "larghezza": 1600,
+   "altezza": 1200,
+   "autore": "Damian B Oh",
+   "licenza": "CC BY-SA 4.0",
+   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Audi_A1_Sportback_8X_FL_Floret_Silver_(5).jpg",
+   "adattamento": "ritagliato"
+  },
+  {
+   "file": "/demo/a1-post_sx.webp",
+   "chiave": "post_sx",
+   "larghezza": 1600,
+   "altezza": 1200,
+   "autore": "Damian B Oh",
+   "licenza": "CC BY-SA 4.0",
+   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Audi_A1_Sportback_8X_FL_Floret_Silver_(6).jpg",
+   "adattamento": "ritagliato"
+  }
+ ],
+ "3008": [
+  {
+   "file": "/demo/3008-ant_dx.webp",
+   "chiave": "ant_dx",
+   "larghezza": 1600,
+   "altezza": 1200,
+   "autore": "© M 93",
+   "licenza": "CC BY-SA 3.0 de",
+   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Peugeot_3008_BlueHDi_150_Allure_(II)_%E2%80%93_Frontansicht_(1),_2._Dezember_2017,_D%C3%BCsseldorf.jpg",
+   "adattamento": "riempito"
+  },
+  {
+   "file": "/demo/3008-fianco_dx.webp",
+   "chiave": "fianco_dx",
+   "larghezza": 1600,
+   "altezza": 1200,
+   "autore": "© M 93",
+   "licenza": "CC BY-SA 3.0 de",
+   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Peugeot_3008_BlueHDi_150_Allure_(II)_%E2%80%93_Seitenansicht,_2._Dezember_2017,_D%C3%BCsseldorf.jpg",
+   "adattamento": "riempito"
+  },
+  {
+   "file": "/demo/3008-post_dx.webp",
+   "chiave": "post_dx",
+   "larghezza": 1600,
+   "altezza": 1200,
+   "autore": "© M 93",
+   "licenza": "CC BY-SA 3.0 de",
+   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Peugeot_3008_BlueHDi_150_Allure_(II)_%E2%80%93_Heckansicht,_2._Dezember_2017,_D%C3%BCsseldorf.jpg",
+   "adattamento": "riempito"
+  },
+  {
+   "file": "/demo/3008-post_sx.webp",
+   "chiave": "post_sx",
+   "larghezza": 1600,
+   "altezza": 1200,
+   "autore": "© M 93",
+   "licenza": "CC BY-SA 3.0 de",
+   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Peugeot_3008_BlueHDi_150_Allure_(II)_%E2%80%93_Heckansicht_(2),_2._Dezember_2017,_D%C3%BCsseldorf.jpg",
+   "adattamento": "ritagliato"
+  },
+  {
+   "file": "/demo/3008-plancia.webp",
+   "chiave": "plancia",
+   "larghezza": 1600,
+   "altezza": 1200,
+   "autore": "© M 93",
+   "licenza": "CC BY-SA 3.0 de",
+   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Peugeot_3008_THP_165_EAT6_Allure_GT-Line_(II)_%E2%80%93_Innenraum,_20._September_2017,_D%C3%BCsseldorf.jpg",
+   "adattamento": "ritagliato"
+  }
+ ],
+ "yaris": [
+  {
+   "file": "/demo/yaris-ant_dx.webp",
+   "chiave": "ant_dx",
+   "larghezza": 1600,
+   "altezza": 1200,
+   "autore": "Vauxford",
+   "licenza": "CC BY-SA 4.0",
+   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "fonte": "https://commons.wikimedia.org/wiki/File:2017_Toyota_Yaris_Design_Hybrid_VVT-i_1.5.jpg",
+   "adattamento": "ritagliato"
+  },
+  {
+   "file": "/demo/yaris-plancia.webp",
+   "chiave": "plancia",
+   "larghezza": 1600,
+   "altezza": 1200,
+   "autore": "Jakub \"flyz1\" Maciejewski",
+   "licenza": "CC BY-SA 3.0",
+   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Toyota_Yaris_Hybrid_-_wn%C4%99trze_(MSP17).jpg",
+   "adattamento": "ritagliato"
+  },
+  {
+   "file": "/demo/yaris-motore.webp",
+   "chiave": "motore",
+   "larghezza": 1600,
+   "altezza": 1200,
+   "autore": "Kārlis Dambrāns",
+   "licenza": "CC BY 2.0",
+   "licenzaUrl": "https://creativecommons.org/licenses/by/2.0",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Toyota_Yaris_Hybrid_2017_01.jpg",
+   "adattamento": "ritagliato"
+  }
+ ],
+ "golf": [
+  {
+   "file": "/demo/golf-ant_dx.webp",
+   "chiave": "ant_dx",
+   "larghezza": 1600,
+   "altezza": 1200,
+   "autore": "Damian B Oh",
+   "licenza": "CC BY-SA 4.0",
+   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_Mk_VII_2.0_TDI_Pure_White_(1).jpg",
+   "adattamento": "ritagliato"
+  },
+  {
+   "file": "/demo/golf-post_dx.webp",
+   "chiave": "post_dx",
+   "larghezza": 1600,
+   "altezza": 1200,
+   "autore": "Damian B Oh",
+   "licenza": "CC BY-SA 4.0",
+   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_Mk_VII_2.0_TDI_Pure_White_(2).jpg",
+   "adattamento": "ritagliato"
+  }
+ ],
+ "panda": [
+  {
+   "file": "/demo/panda-ant_dx.webp",
+   "chiave": "ant_dx",
+   "larghezza": 1600,
+   "altezza": 1200,
+   "autore": "Vauxford",
+   "licenza": "CC BY-SA 4.0",
+   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "fonte": "https://commons.wikimedia.org/wiki/File:2012_Fiat_Panda_Easy_1.2_Front.jpg",
+   "adattamento": "ritagliato"
+  },
+  {
+   "file": "/demo/panda-post_dx.webp",
+   "chiave": "post_dx",
+   "larghezza": 1600,
+   "altezza": 1200,
+   "autore": "Vauxford",
+   "licenza": "CC BY-SA 4.0",
+   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "fonte": "https://commons.wikimedia.org/wiki/File:2012_Fiat_Panda_Easy_1.2_Rear.jpg",
+   "adattamento": "ritagliato"
+  }
+ ],
+ "clio": [
+  {
+   "file": "/demo/clio-ant_dx.webp",
+   "chiave": "ant_dx",
+   "larghezza": 1600,
+   "altezza": 1200,
+   "autore": "Vauxford",
+   "licenza": "CC BY-SA 4.0",
+   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "fonte": "https://commons.wikimedia.org/wiki/File:2018_Renault_Clio_GT_Line_TCE_900cc_Front.jpg",
+   "adattamento": "riempito"
+  }
+ ],
+ "renegade": [
+  {
+   "file": "/demo/renegade-ant_dx.webp",
+   "chiave": "ant_dx",
+   "larghezza": 1600,
+   "altezza": 1200,
+   "autore": "HJUdall",
+   "licenza": "CC0",
+   "licenzaUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "fonte": "https://commons.wikimedia.org/wiki/File:22_Jeep_Renegade_Limited.jpg",
+   "adattamento": "ritagliato"
+  }
+ ],
+ "octavia": [
+  {
+   "file": "/demo/octavia-ant_dx.webp",
+   "chiave": "ant_dx",
+   "larghezza": 1600,
+   "altezza": 1200,
+   "autore": "Navigator84",
+   "licenza": "CC BY-SA 3.0",
+   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Skoda_Octavia_III_Combi_02_2013-06-15.jpg",
+   "adattamento": "riempito"
+  }
+ ],
+ "corsa": [
+  {
+   "file": "/demo/corsa-ant_dx.webp",
+   "chiave": "ant_dx",
+   "larghezza": 1600,
+   "altezza": 1200,
+   "autore": "M 93",
+   "licenza": "CC BY-SA 3.0 de",
+   "licenzaUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Opel_Corsa_1.3_CDTI_ecoFLEX_Innovation_(E)_%E2%80%93_Frontansicht,_24._Dezember_2015,_Ratingen.jpg",
+   "adattamento": "riempito"
+  }
+ ]
+}
