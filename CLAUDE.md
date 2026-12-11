@@ -5,7 +5,7 @@ Progetto privato una tantum: non è un cliente Tac e non va su Tac Task.
 
 **Obiettivo:** invece di mandare foto sparse su WhatsApp, Alessio manda il link dell'auto. Chi guarda deve trovare un'auto spiegata bene e fidarsi, anche se è a Catania e non l'ha mai vista: foto curate, storia delle manutenzioni, danni dichiarati e un modo semplice per contattarlo. Ogni contatto arriva nell'app TAC, insieme alla sua provenienza.
 
-**Dominio:** `progettodimpresa.srls.it`, comprato il 16/10/2026. Il dominio storico `progettodimpresa.it` non è accessibile e scade il 6/7/2027. Quando lo recuperiamo, uno dei due fa redirect sull'altro (come tacagency → tacstudio). Per questo i domini non vanno mai scritti nel codice: si leggono da `NEXT_PUBLIC_SITE_URL`.
+**Dominio:** `progettodimpresasrls.it`, comprato il 16/10/2026 e gestito su Serverplan, dove c'è anche la posta (`mail.progettodimpresasrls.it`). Nella trascrizione della riunione sembrava "progettodimpresa.srls.it": il nome giusto è senza punto, precisato da Giuseppe l'11/12/2026. Il dominio storico `progettodimpresa.it` non è accessibile e scade il 6/7/2027. Quando lo recuperiamo, uno dei due fa redirect sull'altro (come tacagency → tacstudio). Per questo i domini non vanno mai scritti nel codice: si leggono da `NEXT_PUBLIC_SITE_URL`.
 
 ## Documenti di riferimento
 

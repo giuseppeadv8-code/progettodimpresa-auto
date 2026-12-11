@@ -1,6 +1,6 @@
 /**
  * Impostazioni lette dall'ambiente. I domini non si scrivono mai nel codice:
- * vedi CLAUDE.md (progettodimpresa.srls.it oggi, progettodimpresa.it quando torna).
+ * vedi CLAUDE.md (progettodimpresasrls.it oggi, progettodimpresa.it quando torna).
  */
 
 function pulisci(v: string | undefined): string | null {

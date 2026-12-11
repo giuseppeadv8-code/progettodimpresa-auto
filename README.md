@@ -56,4 +56,4 @@ Senza Supabase il sito funziona in **modalità prova**: mostra le auto di `lib/a
 
 ## Deploy su Vercel
 
-Importa il repository e copia le variabili di `.env.example` nelle Environment Variables del progetto. `NEXT_PUBLIC_SITE_URL` va impostata al dominio attivo (oggi `https://progettodimpresa.srls.it`).
+Importa il repository e copia le variabili di `.env.example` nelle Environment Variables del progetto. `NEXT_PUBLIC_SITE_URL` va impostata al dominio attivo (oggi `https://progettodimpresasrls.it`).

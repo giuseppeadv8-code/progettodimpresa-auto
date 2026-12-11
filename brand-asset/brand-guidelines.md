@@ -26,7 +26,7 @@ Finché manca l'SVG:
 - nell'header si usa la scritta "Progettodimpresa" in testo, con il simbolo ritagliato accanto;
 - non si ricostruisce la P a mano.
 
-**Risolto il 30/11/2026:** il logo nuovo non dice più "Progettodimpresa.it", quindi non è più in conflitto con il dominio `progettodimpresa.srls.it`. Il `.it` scade comunque il 6/7/2027 e va recuperato.
+**Risolto il 30/11/2026:** il logo nuovo non dice più "Progettodimpresa.it", quindi non è più in conflitto con il dominio `progettodimpresasrls.it`. Il `.it` scade comunque il 6/7/2027 e va recuperato.
 
 ### Regole d'uso
 
