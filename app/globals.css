@@ -299,27 +299,6 @@
   }
 }
 
-/* Hero: ogni parola sale di poco al caricamento. Solo spostamento: il testo è leggibile da subito
-   (niente opacità né sfocatura, che ritardano la lettura col 4G). Si ferma con "movimento ridotto". */
-@keyframes parola {
-  from {
-    transform: translateY(0.22em);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
-/* Hero: la foto parte appena più grande e si assesta, insieme alle parole del titolo. */
-@keyframes assesta {
-  from {
-    transform: scale(1.06);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-
 /* Striscia delle marche: due copie della lista scorrono insieme, senza salti. */
 @keyframes scorri {
   from {
@@ -327,5 +306,111 @@
   }
   to {
     transform: translateX(-100%);
+  }
+}
+
+/*
+ * Hero a scorrimento della home (components/ui/hero-scrub.tsx, Giuseppe 11/12/2026).
+ * Lo script scrive solo --e1 e --e2, da 0 a 1:
+ *   --e1  la foto passa da riquadro a tutto schermo, le due parole escono ai lati;
+ *   --e2  compare il titolo sopra la foto.
+ * Il palco resta fermo per 140svh di scorrimento, poi scende con il taglio diagonale nella sezione sotto.
+ */
+.hero-scrub {
+  --e1: 0;
+  --e2: 0;
+  /* riquadro iniziale, in orizzontale: la foto intera a metà misura */
+  --s0: 0.5;
+  --ci: 0%;
+  --r0: 16px; /* 8px a metà misura */
+  --meta: 25svh; /* metà altezza del riquadro: le parole stanno appena fuori */
+  height: 240svh;
+}
+
+/* In verticale (telefono): riquadro largo quasi quanto lo schermo, tagliato sopra e sotto. */
+@media (orientation: portrait) {
+  .hero-scrub {
+    --s0: 0.92;
+    --ci: 20%;
+    --r0: 8.7px;
+    --meta: 27.6svh;
+  }
+}
+
+.hero-scrub-palco {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+
+.hero-scrub-foto {
+  transform: scale(calc(var(--s0) + (1 - var(--s0)) * var(--e1)));
+  clip-path: inset(calc(var(--ci) * (1 - var(--e1))) 0 round calc(var(--r0) * (1 - var(--e1))));
+  will-change: transform, clip-path;
+}
+
+.hero-scrub-zoom {
+  transform: scale(calc(1.08 - 0.08 * var(--e1)));
+}
+
+.hero-scrub-parola {
+  position: absolute;
+  inset-inline: 0;
+  font-size: max(2.5rem, min(12.5vw, 11svh, 8.5rem));
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: calc(1 - 1.8 * var(--e1));
+  pointer-events: none;
+}
+
+.hero-scrub-parola[data-lato="sopra"] {
+  bottom: calc(50% + var(--meta) + 0.12em);
+  transform: translateX(calc(-60vw * var(--e1)));
+}
+
+.hero-scrub-parola[data-lato="sotto"] {
+  top: calc(50% + var(--meta) + 0.12em);
+  transform: translateX(calc(60vw * var(--e1)));
+}
+
+.hero-scrub-velo {
+  opacity: var(--e2);
+}
+
+.hero-scrub-testo {
+  opacity: var(--e2);
+  transform: translateY(calc(1.5rem * (1 - var(--e2))));
+}
+
+/* Chi arriva col tasto Tab vede subito i pulsanti; finché il titolo non c'è, non si cliccano per sbaglio. */
+.hero-scrub-testo:focus-within {
+  --e2: 1;
+}
+
+.hero-scrub:not([data-dentro]) .hero-scrub-testo {
+  pointer-events: none;
+}
+
+/* Movimento ridotto: hero ferma, già a tutto schermo e con il titolo. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-scrub {
+    --e1: 1 !important;
+    --e2: 1 !important;
+    height: auto;
+  }
+
+  .hero-scrub-palco {
+    position: relative;
+    height: min(78svh, 40rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (min-width: 64rem) {
+  .hero-scrub-palco {
+    height: min(86svh, 56rem);
   }
 }

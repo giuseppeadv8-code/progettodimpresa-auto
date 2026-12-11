@@ -160,9 +160,9 @@ components:
 
 Ogni auto è presentata come un foglio di officina compilato bene: righe sottili come i quadretti di un modulo, cifre tabellari allineate, puntini guida tra la voce e i km, e un righello dei km che mostra dove sono stati fatti gli interventi. Il tono è sobrio e tecnico, da officina curata e non da salone di lusso: il fondo è nero asfalto, il testo bianco logo, e le foto delle auto sono l'unica cosa colorata della pagina.
 
-La densità è media e ordinata. Le superfici sono piatte; la profondità si ottiene con tre neri a gradini (sfondo, superficie, grafite) e con bordi da 1 px. Il giallo Progetto è raro: una sola massa gialla per schermata, l'azione principale oppure il prezzo nelle card della vetrina. Il movimento è un solo momento al caricamento della home (la foto della hero si assesta, le parole del titolo salgono, il righello si traccia); altrove solo il righello.
+La densità è media e ordinata. Le superfici sono piatte; la profondità si ottiene con tre neri a gradini (sfondo, superficie, grafite) e con bordi da 1 px. Il giallo Progetto è raro: una sola massa gialla per schermata, l'azione principale oppure il prezzo nelle card della vetrina. Il movimento è un solo momento nella home (la hero a scorrimento: la foto si allarga e compare il titolo) più il righello che si traccia; altrove solo il righello.
 
-Il sito rifiuta il salone patinato: la hero mostra un'auto vera in vendita con i suoi dati e il suo registro, mai un'auto da sogno; niente slogan, niente card fatte solo di foto e prezzo. Ogni card porta anno, km, motore e il fatto di manutenzione più importante.
+Il sito rifiuta il salone patinato: la foto della hero è in bianco e nero e subito sotto c'è un'auto vera in vendita con i suoi dati e il suo registro; niente slogan, niente card fatte solo di foto e prezzo. Ogni card porta anno, km, motore e il fatto di manutenzione più importante.
 
 **Key Characteristics:**
 - Fondo scuro a tre livelli, bordi sottili `#2A2A2A`, nessuna ombra.
@@ -310,13 +310,14 @@ Pieni, corti, da toccare col pollice.
   - Su telefono il menu si apre in un pannello nero carbone con angoli da 8 px.
 - **Header admin:** 56 px, logo compatto senza sottotitolo, schede "Auto" e "Contatti ricevuti" con la voce attiva su fondo grafite.
 - **Footer:** nero carbone, tre colonne (azienda con indirizzo e P.IVA, contatti, sito) con intestazioni in stile Label. Sotto c'è il logo completo (PNG ritagliato dal JPG), poi un filo con © e i link "Crediti foto" (solo in modalità prova) e "Area riservata".
-- **Hero della home** (`components/sito/HeroHome.tsx`), "Foto + righello" (scelta da Giuseppe il 10/12/2026):
-  - La copertina dell'auto in evidenza a tutta larghezza: alta fino a 32rem su telefono, 42rem su tablet, 86svh (max 56rem) da 64rem. Bordo inferiore con il taglio diagonale della P.
-  - Titolo bianco sulla foto, in basso a sinistra, fino a 4.75rem, una frase per riga; ogni parola sale di 0.22em, solo spostamento, mai opacità o sfocatura.
-  - Sfumature sopra la foto solo per leggere il testo: dal basso su telefono, da sinistra (nero al 95%) da 64rem. Non sono bagliori: niente giallo, niente sfocatura.
-  - Sottotitolo, pulsante primario e WhatsApp secondario, e la riga "Vetrina aggiornata il …". Su telefono stanno sotto la foto, da 64rem sopra la foto.
-  - Sotto il taglio, la fascia dell'auto: "In foto", nome e versione, caselle Anno | Km | Motore, prezzo con "Vedi la scheda"; accanto, il righello dei km a tutta larghezza (`soloRighello`).
-  - Senza auto in evidenza o senza copertina resta il titolo su nero.
+- **Hero della home** (`components/sito/HeroHome.tsx` + `components/ui/hero-scrub.tsx`), "a scorrimento" (scelta da Giuseppe l'11/12/2026, sostituisce "Foto + righello"):
+  - Una foto fissa che **non è un'auto in vendita** (`public/hero/berlina-nera.webp`, berlina nera su nero, Unsplash License): in bianco e nero, così non fa concorrenza alle foto delle auto vere.
+  - All'apertura, su fondo nero carbone, la foto è un riquadro (metà misura su desktop; su telefono largo quasi quanto lo schermo e tagliato sopra e sotto) tra due parole enormi, "Auto usate" e "Controllate", bianche, maiuscole, fino a 8.5rem. Sono decorative (`aria-hidden`).
+  - Scorrendo, la foto si allarga a tutto schermo e le parole escono ai lati; poi sale il titolo bianco in basso a sinistra (H1, una frase per riga). Da 64rem accanto al titolo ci sono anche sottotitolo e pulsanti; su telefono stanno sotto la foto.
+  - Il palco resta fermo per 140svh di scorrimento, poi **non torna piccolo**: scende con il taglio diagonale della P e lascia il posto alla fascia dell'auto in evidenza.
+  - Niente GSAP: lo script scrive solo `--e1` e `--e2` (da 0 a 1), il resto è CSS (`.hero-scrub` in `globals.css`).
+  - Con `prefers-reduced-motion` la hero è ferma, già a tutto schermo e con il titolo visibile.
+  - Sotto la hero, la fascia dell'auto in evidenza: "In evidenza", nome e versione, caselle Anno | Km | Motore, prezzo con "Vedi la scheda"; accanto, il righello dei km a tutta larghezza (`soloRighello`).
   - Vietati: bagliori, vetro, ombre, pulsanti a capsula.
 
 ### Registro interventi (componente firma)
@@ -350,4 +351,4 @@ Il righello dei km e la bolla di lavoro, sempre insieme.
 - **Don't** mettere testo bianco sul giallo.
 - **Don't** colorare sfondi o usare foto stock: le auto sono l'unica cosa colorata della pagina.
 - **Don't** fare il pulsante WhatsApp verde pieno: è un pulsante secondario con l'icona.
-- **Don't** aggiungere animazioni oltre al momento di caricamento della home (foto che si assesta, parole, righello), alla comparsa del righello e alle transizioni di colore da 150–200 ms.
+- **Don't** aggiungere animazioni oltre alla hero a scorrimento della home, alla comparsa del righello e alle transizioni di colore da 150–200 ms.

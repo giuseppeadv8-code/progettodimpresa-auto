@@ -1,5 +1,6 @@
 import type { Alimentazione, Auto, Cambio, Carrozzeria } from "./types";
-import { ETICHETTE } from "./types";
+import { CARROZZERIE, ETICHETTE } from "./types";
+import { MARCHE } from "./marche";
 import { ordinaPerVetrina } from "./logica";
 
 export type Ordinamento = "recenti" | "prezzo_asc" | "prezzo_desc" | "km_asc" | "anno_desc";
@@ -165,6 +166,32 @@ export function calcolaFaccette(auto: Auto[]): Faccette {
     cambi: conta(auto, (a) => a.cambio, (k) => ETICHETTE.cambio[k]),
     fascePrezzo: fasce,
     neopatentati: auto.filter((a) => a.neopatentati === true).length,
+  };
+}
+
+/**
+ * Per la scelta "da dove partire" in home: tutte le carrozzerie e tutte le marche dell'elenco,
+ * anche a 0 auto, così chi guarda vede subito cosa si può trovare (Giuseppe, 11/12/2026).
+ * Carrozzerie nell'ordine dell'elenco; marche prima quelle con più auto, poi nell'ordine di MARCHE.
+ * Una marca che non è nell'elenco ma ha auto in vendita compare lo stesso.
+ */
+export function tutteLeScelte(auto: Auto[]): { marche: Opzione[]; carrozzerie: Opzione[] } {
+  const perCarrozzeria = new Map(conta(auto, (a) => a.carrozzeria, (k) => k).map((o) => [o.valore, o.conteggio]));
+  const perMarca = new Map(conta(auto, (a) => a.marca, (k) => k).map((o) => [o.valore, o.conteggio]));
+  const nomi = [...new Set<string>([...MARCHE, ...perMarca.keys()])];
+  const posizione = (m: string) => {
+    const i = (MARCHE as readonly string[]).indexOf(m);
+    return i === -1 ? MARCHE.length : i;
+  };
+  return {
+    carrozzerie: CARROZZERIE.map((c) => ({
+      valore: c,
+      etichetta: ETICHETTE.carrozzeria[c],
+      conteggio: perCarrozzeria.get(c) ?? 0,
+    })),
+    marche: nomi
+      .map((m) => ({ valore: m, etichetta: m, conteggio: perMarca.get(m) ?? 0 }))
+      .sort((a, b) => b.conteggio - a.conteggio || posizione(a.valore) - posizione(b.valore)),
   };
 }
 

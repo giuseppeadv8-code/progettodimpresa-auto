@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, FileCheck2, Phone, ScanSearch, Wrench, type LucideIcon } from "lucide-react";
+import { ArrowRight, ChevronDown, FileCheck2, Phone, ScanSearch, Wrench, type LucideIcon } from "lucide-react";
 import { CardAuto } from "@/components/auto/CardAuto";
 import { HeroHome } from "@/components/sito/HeroHome";
 import { RegistroInterventi } from "@/components/auto/RegistroInterventi";
@@ -7,7 +7,7 @@ import { Silhouette } from "@/components/auto/Silhouette";
 import { IconaWhatsapp } from "@/components/sito/IconaWhatsapp";
 import { BloccoSegnaposto } from "@/components/sito/Segnaposto";
 import { AZIENDA } from "@/lib/azienda";
-import { calcolaFaccette } from "@/lib/auto/filtri";
+import { tutteLeScelte } from "@/lib/auto/filtri";
 import { logoMarca } from "@/lib/auto/loghi";
 import { nomeAuto, nomeBreve, registroInterventi } from "@/lib/auto/logica";
 import { autoPubbliche } from "@/lib/auto/repository";
@@ -20,7 +20,7 @@ import { linkWhatsapp, messaggioWhatsappGenerico } from "@/lib/whatsapp";
 export default async function Home() {
   const tutte = await autoPubbliche();
   const inVendita = tutte.filter((a) => a.stato !== "venduta");
-  const faccette = calcolaFaccette(inVendita);
+  const scelte = tutteLeScelte(inVendita);
 
   const evidenza =
     inVendita.find((a) => a.in_evidenza && a.stato === "disponibile") ?? inVendita[0] ?? null;
@@ -50,68 +50,51 @@ export default async function Home() {
         whatsappHref={wa ? linkWhatsapp(wa, messaggioWhatsappGenerico(urlAssoluto("/"))) : null}
       />
 
-      {/* Scegli da dove partire: marca e carrozzeria (dalla reference). Loghi delle case monocromatici dall'11/12 (lib/auto/loghi.ts) */}
+      {/* Scegli da dove partire: tutte le carrozzerie e le marche, anche a 0 auto (Giuseppe, 11/12: chi guarda capisce subito cosa si trova) */}
       <section aria-labelledby="titolo-scegli" className="chiaro">
         <div className="contenitore py-16 lg:py-20">
           <h2 id="titolo-scegli" className="text-[clamp(1.5rem,3.6vw,2.25rem)] font-bold tracking-[-0.025em]">
             Scegli da dove partire
           </h2>
-          <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-12">
-            <div>
-              <p className="etichetta">Per carrozzeria</p>
-              <ul className="mt-3 grid grid-cols-2 overflow-hidden rounded-lg border-t border-l border-border sm:grid-cols-3">
-                {faccette.carrozzerie.map((c) => (
-                  <li key={c.valore} className="border-r border-b border-border">
-                    <Link
-                      href={`/auto?carrozzeria=${c.valore}`}
-                      className="group flex h-full flex-col justify-between gap-3 bg-surface p-4 transition-colors duration-150 hover:bg-card"
-                    >
-                      <Silhouette
-                        carrozzeria={c.valore as Carrozzeria}
-                        className="w-full max-w-36 text-muted transition-colors duration-150 group-hover:text-text"
-                      />
-                      <span className="flex items-baseline justify-between gap-2">
-                        <span className="font-bold">{c.etichetta}</span>
-                        <span className="cifre text-sm text-muted">{c.conteggio}</span>
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p className="etichetta">Per marca</p>
-              <ul className="mt-3 grid grid-cols-2 overflow-hidden rounded-lg border-t border-l border-border sm:grid-cols-3">
-                {faccette.marche.map((m) => {
-                  const logo = logoMarca(m.valore);
-                  return (
-                    <li key={m.valore} className="border-r border-b border-border">
-                      <Link
-                        href={`/auto?marca=${encodeURIComponent(m.valore)}`}
-                        className="group flex h-full flex-col justify-between gap-3 bg-surface p-4 transition-colors duration-150 hover:bg-card"
-                      >
-                        {/* Logo sopra il nome, come le sagome delle carrozzerie. Spazio fisso anche quando il logo manca */}
-                        <span className="flex h-8 items-center">
-                          {logo && (
-                            <svg
-                              aria-hidden="true"
-                              viewBox="0 0 24 24"
-                              className="size-8 fill-current text-muted transition-colors duration-150 group-hover:text-text"
-                            >
-                              <path d={logo} />
-                            </svg>
-                          )}
-                        </span>
-                        <span className="flex items-baseline justify-between gap-2">
-                          <span className="min-w-0 font-bold break-words">{m.valore}</span>
-                          <span className="cifre text-sm text-muted">{m.conteggio}</span>
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
+
+          <p className="etichetta mt-8">Per carrozzeria</p>
+          <ul className="mt-3 grid grid-cols-2 overflow-hidden rounded-lg border-t border-l border-border sm:grid-cols-4">
+            {scelte.carrozzerie.map((c) => (
+              <li key={c.valore} className="border-r border-b border-border">
+                <Link
+                  href={`/auto?carrozzeria=${c.valore}`}
+                  className="group flex h-full flex-col justify-between gap-3 bg-surface p-4 transition-colors duration-150 hover:bg-card"
+                >
+                  <Silhouette
+                    carrozzeria={c.valore as Carrozzeria}
+                    className="w-full max-w-36 text-muted transition-colors duration-150 group-hover:text-text"
+                  />
+                  <Voce etichetta={c.etichetta} conteggio={c.conteggio} />
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <p className="etichetta mt-10">Per marca</p>
+          {/* Una sola griglia: le marche oltre le prime 12 compaiono quando si apre "Mostra tutte" (senza JavaScript) */}
+          <div className="group/marche">
+            <ul className="mt-3 grid grid-cols-3 overflow-hidden rounded-lg border-t border-l border-border sm:grid-cols-4 lg:grid-cols-6">
+              {scelte.marche.map((m, i) => (
+                <TesseraMarca key={m.valore} {...m} nascosta={i >= MARCHE_VISIBILI} />
+              ))}
+            </ul>
+            {scelte.marche.length > MARCHE_VISIBILI && (
+              <details>
+                <summary className="mt-4 inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 font-medium hover:text-accent-testo [&::-webkit-details-marker]:hidden">
+                  <span className="group-has-[details[open]]/marche:hidden">Mostra tutte le {scelte.marche.length} marche</span>
+                  <span className="hidden group-has-[details[open]]/marche:inline">Mostra meno marche</span>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="size-4 transition-transform duration-200 group-has-[details[open]]/marche:rotate-180"
+                  />
+                </summary>
+              </details>
+            )}
           </div>
         </div>
       </section>
@@ -211,6 +194,61 @@ export default async function Home() {
 
       <Contatti />
     </>
+  );
+}
+
+/** Prime marche visibili in home: le altre si aprono con "Mostra tutte le marche". */
+const MARCHE_VISIBILI = 12;
+
+/** Nome e numero di auto in vendita; a 0 il numero resta, così si capisce che la scelta esiste ma ora è vuota. */
+function Voce({ etichetta, conteggio, impilata = false }: { etichetta: string; conteggio: number; impilata?: boolean }) {
+  return (
+    <span
+      className={`flex justify-between gap-x-2 ${impilata ? "flex-col items-start sm:flex-row sm:items-baseline" : "items-baseline"}`}
+    >
+      <span className={`min-w-0 font-bold break-words ${impilata ? "text-[0.9375rem] sm:text-base" : ""}`}>{etichetta}</span>
+      <span className="cifre text-sm text-muted">
+        {conteggio}
+        <span className="sr-only"> auto</span>
+      </span>
+    </span>
+  );
+}
+
+function TesseraMarca({
+  valore,
+  etichetta,
+  conteggio,
+  nascosta,
+}: {
+  valore: string;
+  etichetta: string;
+  conteggio: number;
+  /** Oltre le prime 12: si vede solo con "Mostra tutte le marche" aperto. */
+  nascosta: boolean;
+}) {
+  const logo = logoMarca(valore);
+  return (
+    <li className={`border-r border-b border-border ${nascosta ? "hidden group-has-[details[open]]/marche:block" : ""}`}>
+      <Link
+        href={`/auto?marca=${encodeURIComponent(valore)}`}
+        className="group flex h-full flex-col justify-between gap-3 bg-surface p-3 transition-colors duration-150 hover:bg-card sm:p-4"
+      >
+        {/* Logo sopra il nome, come le sagome delle carrozzerie. Spazio fisso anche quando il logo manca */}
+        <span className="flex h-7 items-center sm:h-8">
+          {logo && (
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="size-7 fill-current text-muted transition-colors duration-150 group-hover:text-text sm:size-8"
+            >
+              <path d={logo} />
+            </svg>
+          )}
+        </span>
+        <Voce etichetta={etichetta} conteggio={conteggio} impilata />
+      </Link>
+    </li>
   );
 }
 

@@ -5,15 +5,10 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { AlertTriangle, CheckCircle2, ExternalLink, Plus, Trash2 } from "lucide-react";
 import { cambiaStato, eliminaAuto, salvaAuto, type DatiSalvataggio } from "@/app/admin/azioni";
 import { cvToKw, formatDataOra, kwToCv } from "@/lib/format";
+import { MARCHE_ALFABETICHE } from "@/lib/auto/marche";
 import { ETICHETTE, type Auto, type Stato } from "@/lib/auto/types";
 import { Blocco, CampoMese, CampoNumero, CampoScelta, CampoSiNo, CampoTesto, Etichetta } from "./Campi";
 import { GestoreFoto, type FotoAdmin } from "./GestoreFoto";
-
-const MARCHE = [
-  "Alfa Romeo", "Audi", "BMW", "Citroën", "Dacia", "DS", "Fiat", "Ford", "Honda", "Hyundai", "Jeep", "Kia",
-  "Lancia", "Land Rover", "Mazda", "Mercedes-Benz", "Mini", "Mitsubishi", "Nissan", "Opel", "Peugeot", "Renault",
-  "Seat", "Skoda", "Smart", "Suzuki", "Tesla", "Toyota", "Volkswagen", "Volvo",
-];
 
 function datiIniziali(a: Auto): DatiSalvataggio {
   return {
@@ -184,7 +179,7 @@ export function FormAuto({ auto, garanziaConfermata }: { auto: Auto; garanziaCon
 
       <Blocco titolo="Vendita" descrizione="Marca, modello, prezzo" aperto>
         <div className="grid gap-4 sm:grid-cols-2">
-          <CampoTesto etichetta="Marca" valore={dati.marca ?? null} onCambia={(v) => imposta("marca", v)} lista={MARCHE} />
+          <CampoTesto etichetta="Marca" valore={dati.marca ?? null} onCambia={(v) => imposta("marca", v)} lista={MARCHE_ALFABETICHE} />
           <CampoTesto etichetta="Modello" valore={dati.modello ?? null} onCambia={(v) => imposta("modello", v)} placeholder="A1 Sportback" />
         </div>
         <CampoTesto etichetta="Versione / allestimento" valore={dati.versione ?? null} onCambia={(v) => imposta("versione", v)} placeholder="1.6 TDI Ambition" />

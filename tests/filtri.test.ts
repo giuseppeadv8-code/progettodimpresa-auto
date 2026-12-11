@@ -7,7 +7,10 @@ import {
   filtroUtile,
   leggiFiltri,
   scriviFiltri,
+  tutteLeScelte,
 } from "@/lib/auto/filtri";
+import { MARCHE } from "@/lib/auto/marche";
+import { CARROZZERIE } from "@/lib/auto/types";
 
 describe("filtri vetrina", () => {
   it("URL → filtri → URL", () => {
@@ -45,5 +48,30 @@ describe("filtri vetrina", () => {
     const soloAudi = calcolaFaccette(AUTO_DEMO.filter((a) => a.marca === "Audi"));
     expect(filtroUtile(soloAudi.marche)).toBe(false);
     expect(f.fascePrezzo.length).toBeGreaterThan(0);
+  });
+});
+
+describe("tutteLeScelte (home)", () => {
+  it("mostra tutte le carrozzerie e tutte le marche anche senza auto", () => {
+    const s = tutteLeScelte([]);
+    expect(s.carrozzerie.map((c) => c.valore)).toEqual([...CARROZZERIE]);
+    expect(s.carrozzerie.every((c) => c.conteggio === 0)).toBe(true);
+    expect(s.marche.map((m) => m.valore)).toEqual([...MARCHE]);
+  });
+
+  it("mette prima le marche con auto e aggiunge quelle fuori elenco", () => {
+    const base = AUTO_DEMO[0];
+    const auto = [
+      { ...base, id: "x1", marca: "Tesla" },
+      { ...base, id: "x2", marca: "Tesla" },
+      { ...base, id: "x3", marca: "Porsche" },
+    ];
+    const s = tutteLeScelte(auto);
+    expect(s.marche.slice(0, 2)).toEqual([
+      { valore: "Tesla", etichetta: "Tesla", conteggio: 2 },
+      { valore: "Porsche", etichetta: "Porsche", conteggio: 1 },
+    ]);
+    expect(s.marche[2].valore).toBe("Fiat");
+    expect(s.marche).toHaveLength(MARCHE.length + 1);
   });
 });
