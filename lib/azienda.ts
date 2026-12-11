@@ -15,7 +15,19 @@ export const AZIENDA = {
   regione: "Sicilia",
   indirizzo: { via: "Viale Italia, 15" as string | null, confermato: true }, // confermato da Giuseppe il 30/11/2026
   partitaIva: { valore: "02703950812" as string | null, confermato: true }, // da Giuseppe il 30/11/2026
-  orari: { testo: null as string | null, confermato: false },
+  /**
+   * "Orari di ufficio classici" (Giuseppe, 11/12/2026): lunedì-venerdì 9-13 e 15-18.
+   * Per cambiarli basta modificare `testo` e `fasce`: li usano contatti, footer e dati strutturati.
+   */
+  orari: {
+    testo: "Lunedì–venerdì 9:00–13:00 e 15:00–18:00" as string | null,
+    breve: "Lun–ven 9–13 e 15–18",
+    confermato: true,
+    fasce: [
+      { giorni: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], apre: "09:00", chiude: "13:00" },
+      { giorni: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], apre: "15:00", chiude: "18:00" },
+    ],
+  },
   /**
    * Punto di Viale Italia su OpenStreetMap (il civico 15 non c'è nei dati OSM):
    * la mappa mostra la via, le indicazioni precise passano dal link a Google Maps con l'indirizzo completo.

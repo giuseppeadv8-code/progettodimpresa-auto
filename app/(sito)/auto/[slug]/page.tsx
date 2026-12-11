@@ -23,7 +23,7 @@ import {
   nomeBreve,
   prezzoRibassato,
 } from "@/lib/auto/logica";
-import { autoPerSlug, autoPubbliche } from "@/lib/auto/repository";
+import { autoPerSlug, autoPubbliche, parametriSchede } from "@/lib/auto/repository";
 import { ETICHETTE, type Auto } from "@/lib/auto/types";
 import { garanziaConfermata, modalitaSchedaPdf, numeroWhatsapp, telefono, urlAssoluto } from "@/lib/config";
 import { formatData, formatKm, formatPrezzo } from "@/lib/format";
@@ -31,8 +31,7 @@ import { jsonLdAuto, serializzaJsonLd } from "@/lib/jsonld";
 import { linkWhatsapp, messaggioWhatsappAuto } from "@/lib/whatsapp";
 
 export async function generateStaticParams() {
-  const tutte = await autoPubbliche();
-  return tutte.map((a) => ({ slug: a.slug }));
+  return parametriSchede();
 }
 
 export async function generateMetadata({ params }: PageProps<"/auto/[slug]">): Promise<Metadata> {

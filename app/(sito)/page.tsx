@@ -8,6 +8,7 @@ import { IconaWhatsapp } from "@/components/sito/IconaWhatsapp";
 import { BloccoSegnaposto } from "@/components/sito/Segnaposto";
 import { AZIENDA } from "@/lib/azienda";
 import { calcolaFaccette } from "@/lib/auto/filtri";
+import { logoMarca } from "@/lib/auto/loghi";
 import { nomeAuto, nomeBreve, registroInterventi } from "@/lib/auto/logica";
 import { autoPubbliche } from "@/lib/auto/repository";
 import type { Carrozzeria } from "@/lib/auto/types";
@@ -49,7 +50,7 @@ export default async function Home() {
         whatsappHref={wa ? linkWhatsapp(wa, messaggioWhatsappGenerico(urlAssoluto("/"))) : null}
       />
 
-      {/* Scegli da dove partire: marca e carrozzeria (dalla reference, senza loghi di terzi) */}
+      {/* Scegli da dove partire: marca e carrozzeria (dalla reference). Loghi delle case monocromatici dall'11/12 (lib/auto/loghi.ts) */}
       <section aria-labelledby="titolo-scegli" className="chiaro">
         <div className="contenitore py-16 lg:py-20">
           <h2 id="titolo-scegli" className="text-[clamp(1.5rem,3.6vw,2.25rem)] font-bold tracking-[-0.025em]">
@@ -81,17 +82,34 @@ export default async function Home() {
             <div>
               <p className="etichetta">Per marca</p>
               <ul className="mt-3 grid grid-cols-2 overflow-hidden rounded-lg border-t border-l border-border sm:grid-cols-3">
-                {faccette.marche.map((m) => (
-                  <li key={m.valore} className="border-r border-b border-border">
-                    <Link
-                      href={`/auto?marca=${encodeURIComponent(m.valore)}`}
-                      className="flex h-full items-baseline justify-between gap-2 bg-surface px-4 py-5 transition-colors duration-150 hover:bg-card"
-                    >
-                      <span className="text-lg font-bold tracking-[-0.01em]">{m.valore}</span>
-                      <span className="cifre text-sm text-muted">{m.conteggio}</span>
-                    </Link>
-                  </li>
-                ))}
+                {faccette.marche.map((m) => {
+                  const logo = logoMarca(m.valore);
+                  return (
+                    <li key={m.valore} className="border-r border-b border-border">
+                      <Link
+                        href={`/auto?marca=${encodeURIComponent(m.valore)}`}
+                        className="group flex h-full flex-col justify-between gap-3 bg-surface p-4 transition-colors duration-150 hover:bg-card"
+                      >
+                        {/* Logo sopra il nome, come le sagome delle carrozzerie. Spazio fisso anche quando il logo manca */}
+                        <span className="flex h-8 items-center">
+                          {logo && (
+                            <svg
+                              aria-hidden="true"
+                              viewBox="0 0 24 24"
+                              className="size-8 fill-current text-muted transition-colors duration-150 group-hover:text-text"
+                            >
+                              <path d={logo} />
+                            </svg>
+                          )}
+                        </span>
+                        <span className="flex items-baseline justify-between gap-2">
+                          <span className="min-w-0 font-bold break-words">{m.valore}</span>
+                          <span className="cifre text-sm text-muted">{m.conteggio}</span>
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>

@@ -38,3 +38,15 @@ export async function autoPerSlug(slug: string): Promise<Auto | null> {
 export function inModalitaProva(): boolean {
   return !supabaseConfigurato();
 }
+
+/** Slug segnaposto per quando non c'è nessuna auto pubblicata: porta alla pagina 404. */
+export const SLUG_NESSUNA_AUTO = "nessuna-auto-pubblicata";
+
+/**
+ * Parametri per generateStaticParams delle schede auto. Con Cache Components Next vuole almeno un
+ * risultato, anche quando tutte le auto sono bozze: in quel caso c'è lo slug segnaposto (404).
+ */
+export async function parametriSchede(): Promise<{ slug: string }[]> {
+  const tutte = await autoPubbliche();
+  return tutte.length ? tutte.map((a) => ({ slug: a.slug })) : [{ slug: SLUG_NESSUNA_AUTO }];
+}

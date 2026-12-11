@@ -26,6 +26,16 @@ export function jsonLdAutoDealer() {
       addressCountry: "IT",
     },
     areaServed: AZIENDA.regione,
+    ...(AZIENDA.orari.confermato
+      ? {
+          openingHoursSpecification: AZIENDA.orari.fasce.map((f) => ({
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: f.giorni,
+            opens: f.apre,
+            closes: f.chiude,
+          })),
+        }
+      : {}),
   };
 }
 

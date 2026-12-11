@@ -14,7 +14,6 @@ Finché una domanda non ha risposta, il sito usa il **default** indicato, facile
 | 9 | Diamo del tu o del lei? | Tu |
 | 10 | "Promozione del mese": la vuole? | No |
 | 11 | Webhook dell'app TAC: endpoint e campi attesi | Lead salvati solo in Supabase, invio pronto ma spento |
-| 12 | Orari per contatti e Google (indirizzo, telefono e P.IVA arrivati il 30/11, vedi `decisioni-2026-11-30.md`) | Segnaposto |
 | 13 | Auto vendute: restano online come "Venduta" o spariscono? | Restano con l'etichetta, fuori dalla sitemap dopo 60 giorni |
 | 14 | Privacy: email per le richieste privacy, periodo di conservazione dei lead, chi verifica il testo | Bozza in `/privacy` con segnaposto gialli |
 | 15 | Logo: in attesa dell'SVG, il simbolo P è un PNG trasparente ricavato dal JPG (`public/brand/`), senza ridisegnarlo | PNG ricavato; da sostituire con l'SVG ufficiale |

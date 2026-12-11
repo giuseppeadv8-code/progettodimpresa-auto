@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { AZIENDA } from "@/lib/azienda";
 import { copertina, nomeBreve, prezzoRibassato } from "@/lib/auto/logica";
-import { autoPerSlug, autoPubbliche, inModalitaProva } from "@/lib/auto/repository";
+import { autoPerSlug, inModalitaProva, parametriSchede } from "@/lib/auto/repository";
 import { datiSilhouette } from "@/components/auto/Silhouette";
 import { ETICHETTE } from "@/lib/auto/types";
 import { formatKm, formatPrezzo } from "@/lib/format";
@@ -12,8 +12,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export async function generateStaticParams() {
-  const tutte = await autoPubbliche();
-  return tutte.map((a) => ({ slug: a.slug }));
+  return parametriSchede();
 }
 
 /** Anteprima del link su WhatsApp: copertina a sinistra, nome e prezzo a destra. */

@@ -26,6 +26,7 @@ export function Footer() {
             <span className="block">
               {AZIENDA.cap} {AZIENDA.citta} ({AZIENDA.provincia})
             </span>
+            {AZIENDA.orari.confermato && <span className="block">{AZIENDA.orari.breve}</span>}
             <span className="block">
               P.IVA{" "}
               {AZIENDA.partitaIva.confermato && AZIENDA.partitaIva.valore ? (
@@ -102,7 +103,14 @@ export function Footer() {
           className="h-auto w-40 sm:w-[12.5rem]"
         />
         <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t border-border pt-4 text-xs text-muted">
-          <p>© {AZIENDA.ragioneSociale}</p>
+          <div className="max-w-[60ch] space-y-1">
+            <p>© {AZIENDA.ragioneSociale}</p>
+            {/* I loghi delle case in home sono uso descrittivo: niente legame ufficiale (Giuseppe, 11/12/2026) */}
+            <p>
+              I marchi e i loghi delle case automobilistiche appartengono ai rispettivi proprietari.{" "}
+              {AZIENDA.ragioneSociale} non è concessionario ufficiale.
+            </p>
+          </div>
           <p className="flex gap-5">
             {inModalitaProva() && (
               <Link href="/crediti-foto" className="hover:text-text">

@@ -21,13 +21,28 @@ export function urlAssoluto(percorso: string): string {
   return `${siteUrl()}${percorso.startsWith("/") ? percorso : `/${percorso}`}`;
 }
 
-/** Numero WhatsApp in formato internazionale, solo cifre (es. 393331234567). Domanda aperta 6. */
+/**
+ * Numero WhatsApp in formato internazionale, solo cifre (es. 393331234567).
+ * Il sito usa un solo numero ovunque (Giuseppe, 11/12/2026): WhatsApp è lo stesso numero di
+ * NEXT_PUBLIC_TELEFONO. NEXT_PUBLIC_WHATSAPP_NUMERO resta solo come riserva se il telefono manca.
+ */
 export function numeroWhatsapp(): string | null {
+  const daTelefono = cifreInternazionali(pulisci(process.env.NEXT_PUBLIC_TELEFONO));
+  if (daTelefono) return daTelefono;
   const n = pulisci(process.env.NEXT_PUBLIC_WHATSAPP_NUMERO)?.replace(/\D/g, "");
   return n ? n : null;
 }
 
-/** Telefono da mostrare e chiamare (es. "+39 333 123 4567"). Domanda aperta 12. */
+/** "+39 392 876 0440", "0039 392…" o "392 876 0440" → "393928760440". Un numero italiano senza prefisso prende il 39. */
+export function cifreInternazionali(numero: string | null): string | null {
+  if (!numero) return null;
+  let cifre = numero.replace(/\D/g, "");
+  if (numero.trim().startsWith("00")) cifre = cifre.slice(2);
+  else if (!numero.trim().startsWith("+")) cifre = `39${cifre}`;
+  return cifre.length >= 8 ? cifre : null;
+}
+
+/** Telefono da mostrare e chiamare (es. "+39 333 123 4567"): lo stesso numero ovunque, anche per WhatsApp. */
 export function telefono(): { mostrato: string; href: string } | null {
   const t = pulisci(process.env.NEXT_PUBLIC_TELEFONO);
   if (!t) return null;
