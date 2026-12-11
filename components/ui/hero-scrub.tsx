@@ -24,7 +24,7 @@ export function HeroScrub({
   parolaSopra: string;
   parolaSotto: string;
   titoloId: string;
-  /** Titolo (e, da desktop, azioni) che compaiono sopra la foto a tutto schermo. */
+  /** Testo che compare sopra la foto a tutto schermo: due blocchi, il titolo e le azioni. */
   children: ReactNode;
 }) {
   const sezione = useRef<HTMLElement>(null);
@@ -85,8 +85,9 @@ export function HeroScrub({
               className="object-cover object-[74%_60%] landscape:object-[50%_58%]"
             />
           </div>
-          {/* Sfumature solo per leggere il titolo: dal basso sul telefono, da sinistra sul desktop */}
-          <div className="hero-scrub-velo pointer-events-none absolute inset-0 bg-linear-to-t from-bg/90 via-bg/35 via-40% to-transparent to-70% lg:from-bg/50 lg:via-transparent lg:via-30%" />
+          {/* Sfumature solo per leggere il testo. Telefono: dall'alto (titolo) e dal basso (pulsanti). Desktop: da sinistra */}
+          <div className="hero-scrub-velo pointer-events-none absolute inset-0 bg-linear-to-b from-bg/95 via-bg/80 via-45% to-transparent to-65% lg:hidden" />
+          <div className="hero-scrub-velo pointer-events-none absolute inset-0 bg-linear-to-t from-bg/90 via-bg/35 via-25% to-transparent to-45% lg:from-bg/50 lg:via-transparent lg:via-30%" />
           <div className="hero-scrub-velo pointer-events-none absolute inset-0 hidden bg-linear-to-r from-bg/90 via-bg/70 via-40% to-transparent to-75% lg:block" />
         </div>
 
@@ -97,7 +98,9 @@ export function HeroScrub({
           {parolaSotto}
         </p>
 
-        <div className="hero-scrub-testo contenitore absolute inset-x-0 bottom-0 pb-[calc(var(--taglio)+1.25rem)] lg:pb-[calc(var(--taglio)+2rem)]">
+        {/* Telefono: il primo figlio (titolo) sta in alto sotto l'intestazione, il secondo (pulsanti) in basso.
+            Desktop: tutto insieme in basso a sinistra. */}
+        <div className="hero-scrub-testo contenitore absolute inset-0 flex flex-col justify-between pt-24 pb-[calc(var(--taglio)+1rem)] lg:justify-end lg:pb-[calc(var(--taglio)+2rem)]">
           {children}
         </div>
       </div>

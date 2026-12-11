@@ -15,8 +15,6 @@ export const MARCHE = [
   "Citroën",
   "Audi",
   "BMW",
-  "Mercedes-Benz",
-  "Lancia",
   "Dacia",
   "Jeep",
   "Alfa Romeo",

@@ -31,7 +31,7 @@ import {
  * Loghi delle case, monocromatici (Simple Icons, CC0), per la scelta per marca in home.
  * Uso descrittivo: dicono quali marche sono in vendita, senza far pensare a un concessionario ufficiale
  * (vedi la nota sui marchi nel footer). Decisione di Giuseppe dell'11/12/2026.
- * Le marche senza logo nella libreria (Alfa Romeo, Lancia, Land Rover, Mercedes-Benz) mostrano solo il nome.
+ * Le marche senza logo nella libreria (Alfa Romeo, Land Rover e quelle fuori elenco) mostrano solo il nome.
  */
 const LOGHI: Record<string, { path: string }> = {
   audi: siAudi,

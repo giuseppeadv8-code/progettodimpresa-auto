@@ -15,7 +15,8 @@ import { IconaWhatsapp } from "./IconaWhatsapp";
  *   Scorrendo si allarga a tutto schermo e compare il titolo (components/ui/hero-scrub.tsx).
  * - Il palco scende con il taglio diagonale della P e lascia il posto alla fascia dell'auto in evidenza,
  *   che resta l'unico punto della hero con un'auto vera: nome, dati, prezzo e righello dei km.
- * - Sul telefono sottotitolo e pulsanti stanno sotto la foto; dal desktop sopra la foto, accanto al titolo.
+ * - Tutto il testo compare sopra la foto. Sul telefono titolo e sottotitolo in alto, pulsanti in basso con l'auto in mezzo;
+ *   dal desktop tutto insieme in basso a sinistra.
  */
 export function HeroHome({
   titolo,
@@ -33,16 +34,15 @@ export function HeroHome({
 }) {
   return (
     <>
-      <HeroScrub src="/hero/berlina-nera.webp" parolaSopra="Auto usate" parolaSotto="Controllate" titoloId="titolo-hero">
-        <Titolo testo={titolo} />
-        <div className="hidden lg:block">
-          <Azioni sottotitolo={sottotitolo} aggiornataIl={aggiornataIl} whatsappHref={whatsappHref} />
+      <HeroScrub src="/hero/berlina-nera.webp" parolaSopra="Auto usate" parolaSotto="Controllate e verificate" titoloId="titolo-hero">
+        <div>
+          <Titolo testo={titolo} />
+          <p className="mt-4 max-w-[52ch] text-[0.9375rem] leading-relaxed text-bianco/80 lg:mt-5 lg:text-[1.0625rem] lg:text-bianco/85">
+            {sottotitolo}
+          </p>
         </div>
+        <Azioni aggiornataIl={aggiornataIl} whatsappHref={whatsappHref} />
       </HeroScrub>
-
-      <div className="contenitore pt-6 lg:hidden">
-        <Azioni sottotitolo={sottotitolo} aggiornataIl={aggiornataIl} whatsappHref={whatsappHref} />
-      </div>
 
       {evidenza && <FasciaEvidenza auto={evidenza} />}
     </>
@@ -67,19 +67,11 @@ function Titolo({ testo }: { testo: string }) {
   );
 }
 
-function Azioni({
-  sottotitolo,
-  aggiornataIl,
-  whatsappHref,
-}: {
-  sottotitolo: string;
-  aggiornataIl: string | null;
-  whatsappHref: string | null;
-}) {
+/** Pulsanti: sul telefono in basso sulla foto, uno sotto l'altro; dal desktop accanto al titolo. */
+function Azioni({ aggiornataIl, whatsappHref }: { aggiornataIl: string | null; whatsappHref: string | null }) {
   return (
-    <div className="lg:mt-5">
-      <p className="max-w-[52ch] text-[1.0625rem] leading-relaxed text-muted lg:text-bianco/85">{sottotitolo}</p>
-      <div className="mt-7 flex flex-col items-stretch gap-3 xs:flex-row xs:items-center">
+    <div className="lg:mt-7">
+      <div className="flex flex-col items-stretch gap-3 xs:flex-row xs:items-center">
         <Link href="/auto" className="pulsante pulsante-primario group">
           Guarda le auto
           <ArrowRight
@@ -89,17 +81,17 @@ function Azioni({
           />
         </Link>
         {whatsappHref ? (
-          <a href={whatsappHref} target="_blank" rel="noopener" className="pulsante pulsante-secondario lg:bg-bg/60">
+          <a href={whatsappHref} target="_blank" rel="noopener" className="pulsante pulsante-secondario bg-bg/60">
             <IconaWhatsapp className="size-[1.125rem]" />
             Scrivi su WhatsApp
           </a>
         ) : (
-          <Link href="/contatti" className="pulsante pulsante-secondario lg:bg-bg/60">
+          <Link href="/contatti" className="pulsante pulsante-secondario bg-bg/60">
             Contatti
           </Link>
         )}
       </div>
-      {aggiornataIl && <p className="cifre mt-4 text-[0.8125rem] text-muted">Vetrina aggiornata il {aggiornataIl}</p>}
+      {aggiornataIl && <p className="cifre mt-3 text-[0.8125rem] text-bianco/70">Vetrina aggiornata il {aggiornataIl}</p>}
     </div>
   );
 }

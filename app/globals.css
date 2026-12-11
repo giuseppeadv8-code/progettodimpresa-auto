@@ -321,19 +321,30 @@
   --e2: 0;
   /* riquadro iniziale, in orizzontale: la foto intera a metà misura */
   --s0: 0.5;
-  --ci: 0%;
+  --taglio-alto: 0%; /* quanto si taglia la foto sopra e sotto all'inizio */
+  --taglio-basso: 0%;
+  --sposta: 0%; /* quanto sale la foto dentro il riquadro all'inizio */
   --r0: 16px; /* 8px a metà misura */
-  --meta: 25svh; /* metà altezza del riquadro: le parole stanno appena fuori */
+  /* dove stanno il bordo alto e il bordo basso del riquadro: le parole stanno appena fuori */
+  --bordo-alto: 25svh;
+  --bordo-basso: 75svh;
   height: 240svh;
 }
 
-/* In verticale (telefono): riquadro largo quasi quanto lo schermo, tagliato sopra e sotto. */
+/*
+ * In verticale (telefono): riquadro largo quasi quanto lo schermo, tra il 20% e il 68% dell'altezza.
+ * Sta più in alto del centro perché sotto la frase va su due righe e le barre del browser tolgono spazio.
+ * La foto sale dell'8% così l'auto resta intera nel riquadro.
+ */
 @media (orientation: portrait) {
   .hero-scrub {
     --s0: 0.92;
-    --ci: 20%;
+    --taglio-alto: 17.4%;
+    --taglio-basso: 30.4%;
+    --sposta: -8%;
     --r0: 8.7px;
-    --meta: 27.6svh;
+    --bordo-alto: 20svh;
+    --bordo-basso: 68svh;
   }
 }
 
@@ -345,18 +356,22 @@
 
 .hero-scrub-foto {
   transform: scale(calc(var(--s0) + (1 - var(--s0)) * var(--e1)));
-  clip-path: inset(calc(var(--ci) * (1 - var(--e1))) 0 round calc(var(--r0) * (1 - var(--e1))));
+  clip-path: inset(
+    calc(var(--taglio-alto) * (1 - var(--e1))) 0 calc(var(--taglio-basso) * (1 - var(--e1))) 0
+      round calc(var(--r0) * (1 - var(--e1)))
+  );
   will-change: transform, clip-path;
 }
 
 .hero-scrub-zoom {
-  transform: scale(calc(1.08 - 0.08 * var(--e1)));
+  transform: translateY(calc(var(--sposta) * (1 - var(--e1)))) scale(calc(1.08 - 0.08 * var(--e1)));
 }
 
 .hero-scrub-parola {
   position: absolute;
   inset-inline: 0;
-  font-size: max(2.5rem, min(12.5vw, 11svh, 8.5rem));
+  /* In orizzontale "Controllate e verificate" sta su una riga: la misura è pensata per quella frase. */
+  font-size: max(2.5rem, min(5.6vw, 11svh, 8.5rem));
   font-weight: 700;
   line-height: 0.85;
   letter-spacing: -0.04em;
@@ -367,13 +382,23 @@
   pointer-events: none;
 }
 
+/* In verticale le parole sono più grandi e la frase sotto va su due righe. */
+@media (orientation: portrait) {
+  .hero-scrub-parola {
+    font-size: max(2.5rem, min(12.5vw, 11svh, 8.5rem));
+    white-space: normal;
+    text-wrap: balance;
+    padding-inline: 0.5rem;
+  }
+}
+
 .hero-scrub-parola[data-lato="sopra"] {
-  bottom: calc(50% + var(--meta) + 0.12em);
+  bottom: calc(100% - var(--bordo-alto) + 0.12em);
   transform: translateX(calc(-60vw * var(--e1)));
 }
 
 .hero-scrub-parola[data-lato="sotto"] {
-  top: calc(50% + var(--meta) + 0.12em);
+  top: calc(var(--bordo-basso) + 0.12em);
   transform: translateX(calc(60vw * var(--e1)));
 }
 
@@ -405,7 +430,7 @@
 
   .hero-scrub-palco {
     position: relative;
-    height: min(78svh, 40rem);
+    height: 100svh;
   }
 }
 
