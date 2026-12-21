@@ -20,3 +20,8 @@ export function messaggioWhatsappGenerico(link: string): string {
 export function linkWhatsapp(numero: string, messaggio: string): string {
   return `https://wa.me/${numero}?text=${encodeURIComponent(messaggio)}`;
 }
+
+/** Dopo la richiesta di valutazione: il cliente scrive ad Alessio citando la sua auto. */
+export function messaggioWhatsappValutazione(nomeAuto: string): string {
+  return `Ciao Alessio, ho appena chiesto dal sito la valutazione della mia ${nomeAuto}.`;
+}

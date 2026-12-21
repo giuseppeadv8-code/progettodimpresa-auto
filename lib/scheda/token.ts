@@ -7,7 +7,8 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 
 const DURATA_MS = 30 * 60_000;
 
-function segreto(): string {
+/** Chiave per le firme HMAC del sito (scheda tecnica, bozze delle valutazioni). */
+export function segretoFirme(): string {
   const s = process.env.SCHEDA_TOKEN_SECRET ?? process.env.SUPABASE_SECRET_KEY;
   if (s) return s;
   if (process.env.NODE_ENV === "production") throw new Error("SCHEDA_TOKEN_SECRET mancante");
@@ -18,12 +19,12 @@ function firma(slug: string, scadenza: number, chiave: string): string {
   return createHmac("sha256", chiave).update(`${slug}.${scadenza}`).digest("base64url");
 }
 
-export function creaToken(slug: string, adesso = Date.now(), chiave = segreto()): string {
+export function creaToken(slug: string, adesso = Date.now(), chiave = segretoFirme()): string {
   const scadenza = adesso + DURATA_MS;
   return `${scadenza}.${firma(slug, scadenza, chiave)}`;
 }
 
-export function verificaToken(slug: string, token: string | null, adesso = Date.now(), chiave = segreto()): boolean {
+export function verificaToken(slug: string, token: string | null, adesso = Date.now(), chiave = segretoFirme()): boolean {
   if (!token) return false;
   const [s, f] = token.split(".");
   const scadenza = Number(s);

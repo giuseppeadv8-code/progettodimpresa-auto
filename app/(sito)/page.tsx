@@ -157,6 +157,26 @@ export default async function Home() {
         </section>
       )}
 
+      {/* Valutazione dell'auto del cliente: vendita o permuta */}
+      <section aria-labelledby="titolo-valuta" className="border-t border-border bg-surface">
+        <div className="contenitore grid gap-6 py-14 lg:grid-cols-12 lg:items-end lg:gap-12 lg:py-20">
+          <div className="lg:col-span-7">
+            <h2 id="titolo-valuta" className="text-[clamp(1.5rem,3.6vw,2.25rem)] leading-[1.1] font-bold tracking-[-0.025em]">
+              Hai un&apos;auto da vendere o da dare in permuta?
+            </h2>
+            <p className="mt-4 max-w-[56ch] text-[1.0625rem] leading-relaxed text-muted">
+              Inserisci i dati e quattro foto: vedi subito una stima indicativa. Poi Alessio la guarda dal vivo e ti
+              fa la proposta.
+            </p>
+          </div>
+          <div className="lg:col-span-5 lg:justify-self-end">
+            <Link href="/valuta-la-tua-auto" className="pulsante pulsante-secondario w-full sm:w-auto">
+              Valuta la tua auto
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Perché comprare qui */}
       <div className="chiaro">
       <section aria-labelledby="titolo-scheda" className="contenitore py-16 lg:py-24">

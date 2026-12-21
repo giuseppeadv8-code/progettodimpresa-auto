@@ -5,8 +5,8 @@ import { Logo } from "@/components/sito/Logo";
 import type { Accesso } from "@/lib/admin/dati";
 
 /** Intestazione dell'area admin, pensata per il telefono. */
-export function IntestazioneAdmin({ attiva }: { attiva: "auto" | "lead" }) {
-  const voce = (href: string, nome: string, chiave: "auto" | "lead") => (
+export function IntestazioneAdmin({ attiva }: { attiva: "auto" | "lead" | "valutazioni" }) {
+  const voce = (href: string, nome: string, chiave: "auto" | "lead" | "valutazioni") => (
     <Link
       href={href}
       aria-current={attiva === chiave ? "page" : undefined}
@@ -28,9 +28,10 @@ export function IntestazioneAdmin({ attiva }: { attiva: "auto" | "lead" }) {
           </button>
         </form>
       </div>
-      <nav aria-label="Area riservata" className="contenitore flex gap-1 pb-2">
+      <nav aria-label="Area riservata" className="contenitore flex gap-1 overflow-x-auto pb-2">
         {voce("/admin", "Auto", "auto")}
-        {voce("/admin/lead", "Contatti ricevuti", "lead")}
+        {voce("/admin/lead", "Contatti", "lead")}
+        {voce("/admin/valutazioni", "Valutazioni", "valutazioni")}
         <Link href="/" className="ml-auto inline-flex min-h-11 items-center px-2 text-sm text-muted hover:text-text">
           Vai al sito
         </Link>

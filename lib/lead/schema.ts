@@ -12,7 +12,7 @@ const facoltativo = (max: number) =>
     .transform((v) => (v ? v : null));
 
 export const leadSchema = z.object({
-  tipo: z.enum(["informazioni", "scheda_tecnica", "contatto"]),
+  tipo: z.enum(["informazioni", "scheda_tecnica", "contatto", "valutazione"]),
   nome: z.string().trim().min(2, "Scrivi il tuo nome").max(120, "Nome troppo lungo"),
   telefono: z
     .string()

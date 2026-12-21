@@ -9,6 +9,7 @@ import { IconaWhatsapp } from "./IconaWhatsapp";
 const VOCI: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Auto", href: "/auto" },
+  { label: "Valuta la tua auto", href: "/valuta-la-tua-auto" },
   { label: "Contatti", href: "/contatti" },
 ];
 
@@ -18,7 +19,7 @@ function voceAttiva(pathname: string): string {
   return VOCI.find((v) => v.href !== "/" && pathname.startsWith(v.href))?.href ?? "";
 }
 
-/** Navbar del sito: marchio, Home/Auto/Contatti e pulsante WhatsApp (o Contatti se il numero manca). */
+/** Navbar del sito: marchio, Home/Auto/Valuta/Contatti e pulsante WhatsApp (o Contatti se il numero manca). */
 export function NavbarSito({
   marchio,
   sottotitolo,

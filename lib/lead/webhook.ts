@@ -26,7 +26,7 @@ export interface LeadSalvato {
   tentativi: number;
 }
 
-export function corpoWebhook(l: LeadSalvato, urlAuto: string | null) {
+export function corpoWebhook(l: LeadSalvato, urlAuto: string | null, valutazione: object | null = null) {
   return {
     fonte: "sito-progettodimpresa",
     lead_id: l.id,
@@ -47,6 +47,8 @@ export function corpoWebhook(l: LeadSalvato, urlAuto: string | null) {
       fbclid: l.fbclid,
       gclid: l.gclid,
     },
+    // Solo per le richieste di valutazione: auto del cliente e stima (lib/valutazione/riepilogo.ts)
+    ...(valutazione ? { valutazione } : {}),
   };
 }
 

@@ -16,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: urlAssoluto("/"), lastModified: ultima, changeFrequency: "weekly", priority: 1 },
     { url: urlAssoluto("/auto"), lastModified: ultima, changeFrequency: "daily", priority: 0.9 },
+    { url: urlAssoluto("/valuta-la-tua-auto"), changeFrequency: "monthly", priority: 0.7 },
     { url: urlAssoluto("/contatti"), changeFrequency: "yearly", priority: 0.5 },
     ...visibili.map((a) => ({
       url: urlAssoluto(`/auto/${a.slug}`),

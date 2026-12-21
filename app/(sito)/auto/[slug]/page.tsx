@@ -220,6 +220,13 @@ async function SchedaAuto({ params }: { params: PageProps<"/auto/[slug]">["param
                     messaggioIniziale={`Mi interessa la ${breve}.`}
                   />
                 </div>
+                <p className="mt-5 max-w-xl text-[0.9375rem] leading-relaxed text-muted">
+                  Hai un&apos;auto da dare in permuta?{" "}
+                  <Link href={`/valuta-la-tua-auto?auto=${auto.slug}`} className="font-medium text-text underline hover:text-accent-testo">
+                    Valutala prima di venire
+                  </Link>
+                  : bastano i dati e quattro foto.
+                </p>
               </section>
             )}
           </div>

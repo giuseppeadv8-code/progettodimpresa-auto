@@ -56,6 +56,7 @@ Progetto privato una tantum: non è un cliente Tac e non va su Tac Task.
 - `npm run crea-admin -- email "password"`: crea l'utente di Alessio.
 - `npm run screenshot -- /percorso nome`: screenshot a 390 e 1440 px in `.impeccable/review/`. Da Git Bash va anteposto `MSYS_NO_PATHCONV=1`.
 - `node scripts/prova-flusso.mjs`: prova end-to-end, dall'UTM al lead e al PDF.
+- `node scripts/prova-valutazione.mjs`: prova end-to-end della valutazione (4 passi, foto, lead) con screenshot a 390 e 1440 px. Per provarla senza toccare il Supabase vero: avvia `next dev` con `NEXT_PUBLIC_SUPABASE_URL=` vuota (modalità prova, tutto in `.data/`).
 
 Note su Next 16 (vedi `AGENTS.md`):
 - `cacheComponents` è attivo: le letture pubbliche stanno in `lib/auto/repository.ts` con `'use cache'` e `cacheTag('auto')`, e le azioni admin chiamano `updateTag('auto')`;
@@ -87,6 +88,10 @@ Note su Next 16 (vedi `AGENTS.md`):
   - pulsanti di contatto: richiesta su questa auto, WhatsApp con messaggio già scritto, scarica la scheda tecnica;
   - auto simili.
   - Le auto vendute restano online con l'etichetta "Venduta" e il contatto porta alle auto simili.
+- `/valuta-la-tua-auto`: il cliente valuta la sua auto per venderla o darla in permuta (decisioni del 21/12/2026, `docs/decisioni-2026-12-21.md`).
+  - Form in 4 passi: dati dell'auto, condizioni, almeno 4 foto, contatti.
+  - Dopo nome e telefono mostra una stima indicativa a ribasso calcolata con Claude (`lib/valutazione/`), mai presentata come offerta. Senza AI o con stima poco affidabile: nessuna cifra, Alessio richiama.
+  - Ogni richiesta è un lead `valutazione` (con il blocco `valutazione` nel webhook) e una riga in `valutazione`, visibile in `/admin/valutazioni`.
 - `/contatti`: telefono, WhatsApp, indirizzo e mappa di Alcamo, form breve.
 - Privacy policy e cookie.
 

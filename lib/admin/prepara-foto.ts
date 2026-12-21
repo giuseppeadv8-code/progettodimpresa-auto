@@ -14,10 +14,11 @@ export function misureRidotte(larghezza: number, altezza: number, massimo = LATO
 
 export async function preparaFoto(
   file: File,
+  massimo = LATO_MASSIMO,
 ): Promise<{ blob: Blob; larghezza: number; altezza: number; estensione: "webp" | "jpg" }> {
   // imageOrientation: rispetta la rotazione EXIF delle foto scattate in verticale/orizzontale
   const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
-  const { larghezza, altezza } = misureRidotte(bmp.width, bmp.height);
+  const { larghezza, altezza } = misureRidotte(bmp.width, bmp.height, massimo);
   const canvas = document.createElement("canvas");
   canvas.width = larghezza;
   canvas.height = altezza;

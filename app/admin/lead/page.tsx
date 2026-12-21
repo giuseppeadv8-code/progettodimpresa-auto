@@ -13,6 +13,7 @@ const TIPO: Record<string, string> = {
   informazioni: "Informazioni su un'auto",
   scheda_tecnica: "Scheda tecnica",
   contatto: "Contatto generico",
+  valutazione: "Valutazione della sua auto",
 };
 
 const INVIO: Record<string, { testo: string; classe: string }> = {
@@ -74,7 +75,15 @@ async function ElencoLead() {
                     </div>
                     <div>
                       <dt className="etichetta text-[0.6875rem]">Richiesta</dt>
-                      <dd className="mt-0.5">{TIPO[l.tipo] ?? l.tipo}</dd>
+                      <dd className="mt-0.5">
+                        {l.tipo === "valutazione" ? (
+                          <Link href="/admin/valutazioni" className="underline hover:text-accent-testo">
+                            {TIPO.valutazione}
+                          </Link>
+                        ) : (
+                          (TIPO[l.tipo] ?? l.tipo)
+                        )}
+                      </dd>
                     </div>
                     <div>
                       <dt className="etichetta text-[0.6875rem]">Provenienza</dt>

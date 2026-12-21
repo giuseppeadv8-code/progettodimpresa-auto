@@ -8,6 +8,7 @@ import { TAG_AUTO } from "@/lib/auto/repository";
 import { autoModificaSchema, problemiPerPubblicare } from "@/lib/auto/schema";
 import { FOTO_MINIME_PER_PUBBLICARE, STANDARD_FOTO, STATI } from "@/lib/auto/types";
 import { supabaseUtente } from "@/lib/supabase/server";
+import { STATI_PRATICA } from "@/lib/valutazione/costanti";
 
 /* ------------------------------------------------------------------ */
 /* Accesso                                                             */
@@ -225,4 +226,27 @@ export async function eliminaFoto(autoId: string, fotoId: string): Promise<Esito
   } catch (e) {
     return { ok: false, errore: e instanceof Error ? e.message : "Foto non eliminata" };
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Valutazioni                                                         */
+/* ------------------------------------------------------------------ */
+
+const praticaSchema = z.object({
+  stato_pratica: z.enum(STATI_PRATICA),
+  note_interne: z
+    .string()
+    .trim()
+    .max(4000)
+    .transform((v) => (v ? v : null)),
+});
+
+/** Alessio segna a che punto è con il cliente (richiamato, offerta fatta, acquistata…). */
+export async function aggiornaPratica(id: string, dati: z.input<typeof praticaSchema>): Promise<EsitoAzione> {
+  const db = await dbAdmin();
+  const parsed = praticaSchema.safeParse(dati);
+  if (!idSchema.safeParse(id).success || !parsed.success) return { ok: false, errore: "Dati non validi" };
+  const { error } = await db.from("valutazione").update(parsed.data).eq("id", id);
+  if (error) return { ok: false, errore: error.message };
+  return { ok: true, alle: new Date().toISOString() };
 }

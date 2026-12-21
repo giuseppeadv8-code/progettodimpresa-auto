@@ -18,3 +18,7 @@ Finché una domanda non ha risposta, il sito usa il **default** indicato, facile
 | 14 | Privacy: email per le richieste privacy, periodo di conservazione dei lead, chi verifica il testo | Bozza in `/privacy` con segnaposto gialli |
 | 15 | Logo: in attesa dell'SVG, il simbolo P è un PNG trasparente ricavato dal JPG (`public/brand/`), senza ridisegnarlo | PNG ricavato; da sostituire con l'SVG ufficiale |
 | 16 | Auto in evidenza in home: quale auto mostrare col suo registro nel primo schermo | La prima disponibile con "In evidenza" spuntato, altrimenti l'ultima aggiornata |
+| 17 | Valutazione auto: quanto ribasso togliere dalla stima di mercato prima di mostrarla? | 20% (`VALUTAZIONE_RIBASSO_PERCENTUALE`) |
+| 18 | Valutazione auto: Alessio compra anche senza permuta? | Sì: il cliente sceglie "La vendo" o "La do in permuta" |
+| 19 | Valutazione auto: per quanto si tengono le foto caricate dai clienti? Chi verifica il testo del consenso e della privacy (servizio AI Anthropic)? | Foto tenute a tempo indeterminato nel bucket privato, segnaposto giallo in `/privacy` |
+| 20 | Valutazione auto: budget per la stima automatica (Claude Opus, qualche centesimo a richiesta) e limiti | Spenta finché non c'è la chiave; poi 3 stime per IP e 50 in tutto nelle 24 ore |

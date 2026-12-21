@@ -75,3 +75,30 @@ export function webhookTac(): { url: string; segreto: string | null } | null {
 export function garanziaConfermata(): boolean {
   return process.env.NEXT_PUBLIC_GARANZIA_CONFERMATA === "true";
 }
+
+/**
+ * Valutazione dell'auto del cliente (decisioni del 21/12/2026). La stima automatica con Claude
+ * parte solo con VALUTAZIONE_AI_ATTIVA=true; le credenziali le legge l'SDK (ANTHROPIC_API_KEY).
+ * Spenta o senza credenziali: il cliente lascia dati e foto e Alessio lo richiama, senza cifra.
+ */
+export function valutazioneAiAttiva(): boolean {
+  return process.env.VALUTAZIONE_AI_ATTIVA === "true";
+}
+
+function interoTra(v: string | undefined, predefinito: number, min: number, max: number): number {
+  const n = Number(pulisci(v));
+  return Number.isInteger(n) && n >= min && n <= max ? n : predefinito;
+}
+
+/** Quanto si toglie dalla stima di mercato prima di mostrarla (domanda aperta 17, default 20%). */
+export function ribassoValutazione(): number {
+  return interoTra(process.env.VALUTAZIONE_RIBASSO_PERCENTUALE, 20, 0, 60);
+}
+
+/** Limiti alle stime automatiche: ognuna costa qualche centesimo di AI. */
+export function limitiValutazione(): { perIp: number; alGiorno: number } {
+  return {
+    perIp: interoTra(process.env.VALUTAZIONE_MAX_PER_IP, 3, 1, 100),
+    alGiorno: interoTra(process.env.VALUTAZIONE_MAX_GIORNO, 50, 1, 10_000),
+  };
+}

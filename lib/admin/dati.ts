@@ -91,3 +91,66 @@ export function descriviProvenienza(l: Pick<LeadAdmin, "utm_source" | "utm_mediu
   }
   return "Diretto (link o WhatsApp)";
 }
+
+export interface ValutazioneAdmin {
+  id: string;
+  creata_il: string;
+  lead_id: number | null;
+  intento: "vendita" | "permuta";
+  marca: string;
+  modello: string;
+  versione: string | null;
+  immatricolazione_mese: number | null;
+  immatricolazione_anno: number;
+  km: number;
+  alimentazione: string;
+  cambio: string;
+  carrozzeria: string | null;
+  condizioni: string;
+  tagliandi_documentati: boolean | null;
+  proprietari: number | null;
+  danni_note: string | null;
+  targa: string | null;
+  foto: { percorso: string; inquadratura: string; url: string | null }[];
+  stima_stato: string;
+  mercato_min: number | null;
+  mercato_max: number | null;
+  offerta_min: number | null;
+  offerta_max: number | null;
+  ribasso_percentuale: number | null;
+  fiducia: string | null;
+  motivazioni: {
+    motivi_per_il_cliente?: string[];
+    danni_visti?: string[];
+    incongruenze?: string[];
+    km_letti_dal_quadro?: number | null;
+    note_per_il_venditore?: string;
+  };
+  errore: string | null;
+  stato_pratica: string;
+  note_interne: string | null;
+  lead: { nome: string; telefono: string; email: string | null; utm_source: string | null; utm_medium: string | null; utm_campaign: string | null; fbclid: string | null; gclid: string | null; referrer: string | null } | null;
+  auto_interesse: { slug: string; marca: string | null; modello: string | null } | null;
+}
+
+/** Valutazioni dal più recente, con link firmati (1 ora) alle foto del bucket privato. */
+export async function elencoValutazioni(limite = 100): Promise<ValutazioneAdmin[]> {
+  const db = await supabaseUtente();
+  const { data, error } = await db
+    .from("valutazione")
+    .select(
+      "*, lead:lead_id(nome, telefono, email, utm_source, utm_medium, utm_campaign, fbclid, gclid, referrer), auto_interesse:auto_interesse_id(slug, marca, modello)",
+    )
+    .order("creata_il", { ascending: false })
+    .limit(limite);
+  if (error) throw new Error(error.message);
+  const righe = (data ?? []) as (Omit<ValutazioneAdmin, "foto"> & { foto: { percorso: string; inquadratura: string }[] })[];
+
+  const percorsi = righe.flatMap((r) => r.foto.map((f) => f.percorso));
+  const firmati = new Map<string, string>();
+  if (percorsi.length > 0) {
+    const { data: link } = await db.storage.from("foto-valutazioni").createSignedUrls(percorsi, 3600);
+    for (const l of link ?? []) if (l.path && l.signedUrl) firmati.set(l.path, l.signedUrl);
+  }
+  return righe.map((r) => ({ ...r, foto: r.foto.map((f) => ({ ...f, url: firmati.get(f.percorso) ?? null })) }));
+}

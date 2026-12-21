@@ -34,6 +34,19 @@ export default function Privacy() {
         </li>
       </ul>
 
+      <h2>Valutazione della tua auto</h2>
+      <p>
+        Se chiedi una valutazione dalla pagina &quot;Valuta la tua auto&quot;, raccogliamo anche i dati
+        dell&apos;auto (marca, modello, anno, chilometri, condizioni, targa se la scrivi, note su danni e difetti)
+        e le foto che carichi. Le foto restano in un archivio privato, visibile solo a noi.
+      </p>
+      <p>
+        Per darti subito una stima indicativa, dati e foto vengono letti da un servizio automatico di intelligenza
+        artificiale (Anthropic), che li tratta per nostro conto solo per calcolare la stima. La stima non è
+        un&apos;offerta e non decide nulla da sola: la proposta te la fa una persona dopo aver visto l&apos;auto.
+        Le foto sono conservate per <DaConfermare>periodo da definire</DaConfermare>.
+      </p>
+
       <h2>Perché e su quale base</h2>
       <p>
         Usiamo questi dati per richiamarti e rispondere alla tua richiesta su un&apos;auto (misure precontrattuali
