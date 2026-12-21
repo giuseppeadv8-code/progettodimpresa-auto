@@ -202,7 +202,7 @@ Richiesta di Giuseppe del 28/11/2026, come nella reference: le sezioni nere si a
 - **Prezzi nelle card** (`prezzo`): neri sul chiaro, gialli sul nero.
 - **Restano su nero**: header (il logo vive su fondo scuro), primo schermo, fascia del contachilometri, contatti, footer, galleria e riquadro della scheda.
 - **Diventano chiari**:
-  - in home: scelta per carrozzeria e marca, ultime arrivate, "Cosa trovi su ogni scheda", recensioni;
+  - in home: scelta per carrozzeria e marca, ultime arrivate, "Cosa trovi su ogni scheda";
   - tutta la vetrina `/auto`;
   - "auto simili" in fondo alla scheda;
   - privacy e cookie.
@@ -306,7 +306,8 @@ Pieni, corti, da toccare col pollice.
   - Rettangolo con angoli da 8 px e fondo pieno: nero asfalto, che diventa nero carbone con il bordo più marcato quando la pagina scorre. Niente vetro, ombre o filo di luce.
   - Al passaggio del mouse una pillola grafite con angoli da 6 px scorre sulla voce indicata; la voce attiva ha un puntino giallo.
   - Simbolo P più "Progettodimpresa", con il sottotitolo in giallo a 0.625rem.
-  - WhatsApp è un pulsante **secondario** (bordo linea forte): il giallo resta all'azione della pagina.
+  - Il pulsante della navbar è **"Valuta la tua auto"**, giallo (Giuseppe 21/12/2026); su telefono resta nella barra come "Valuta auto". Diventa secondario sulla scheda auto e sulla valutazione, dove il giallo è già dell'azione della pagina.
+  - WhatsApp non è più nella navbar: è un **widget fisso in basso a destra** (`components/sito/WidgetWhatsapp.tsx`), grafite con bordo linea forte e mai verde pieno. Il messaggio già scritto contiene il link della pagina. Sulla scheda auto da telefono non compare, perché c'è la barra fissa con il suo WhatsApp.
   - Su telefono il menu si apre in un pannello nero carbone con angoli da 8 px.
 - **Header admin:** 56 px, logo compatto senza sottotitolo, schede "Auto" e "Contatti ricevuti" con la voce attiva su fondo grafite.
 - **Footer:** nero carbone, tre colonne (azienda con indirizzo e P.IVA, contatti, sito) con intestazioni in stile Label. Sotto c'è il logo completo (PNG ritagliato dal JPG), poi un filo con © e i link "Crediti foto" (solo in modalità prova) e "Area riservata".

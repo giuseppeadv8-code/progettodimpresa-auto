@@ -17,6 +17,11 @@ export function messaggioWhatsappGenerico(link: string): string {
   return `Ciao Alessio, ti scrivo dal sito. Sto cercando un'auto.\n${link}`;
 }
 
+/** Dalla pagina "Valuta la tua auto": chi scrive vuole vendere o permutare, non comprare. */
+export function messaggioWhatsappVendita(link: string): string {
+  return `Ciao Alessio, ti scrivo dal sito: vorrei vendere o dare in permuta la mia auto.\n${link}`;
+}
+
 export function linkWhatsapp(numero: string, messaggio: string): string {
   return `https://wa.me/${numero}?text=${encodeURIComponent(messaggio)}`;
 }

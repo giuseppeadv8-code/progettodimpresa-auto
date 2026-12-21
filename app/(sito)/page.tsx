@@ -5,7 +5,6 @@ import { HeroHome } from "@/components/sito/HeroHome";
 import { RegistroInterventi } from "@/components/auto/RegistroInterventi";
 import { Silhouette } from "@/components/auto/Silhouette";
 import { IconaWhatsapp } from "@/components/sito/IconaWhatsapp";
-import { BloccoSegnaposto } from "@/components/sito/Segnaposto";
 import { AZIENDA } from "@/lib/azienda";
 import { tutteLeScelte } from "@/lib/auto/filtri";
 import { logoMarca } from "@/lib/auto/loghi";
@@ -196,19 +195,6 @@ export default async function Home() {
             );
           })}
         </ul>
-      </section>
-
-      {/* Recensioni Google: niente recensioni finte */}
-      <section aria-labelledby="titolo-recensioni" className="contenitore pb-16 lg:pb-24">
-        <h2 id="titolo-recensioni" className="text-[clamp(1.5rem,3.6vw,2.25rem)] font-bold tracking-[-0.025em]">
-          Chi ha già comprato da Alessio
-        </h2>
-        <div className="mt-6">
-          <BloccoSegnaposto titolo="recensioni Google">
-            Qui compariranno le recensioni del profilo Google Business di {AZIENDA.ragioneSociale}, quando sarà
-            collegato. Non pubblichiamo recensioni scritte da noi.
-          </BloccoSegnaposto>
-        </div>
       </section>
       </div>
 

@@ -71,7 +71,6 @@ Note su Next 16 (vedi `AGENTS.md`):
   - promessa di fiducia;
   - auto in evidenza;
   - perché comprare qui: manutenzioni documentate, danni dichiarati, report Carfax quando disponibile, garanzia se confermata;
-  - recensioni Google;
   - contatti.
 - `/auto` Vetrina:
   - griglia di card tutte uguali;

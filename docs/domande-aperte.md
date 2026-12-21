@@ -10,7 +10,7 @@ Finché una domanda non ha risposta, il sito usa il **default** indicato, facile
 | 4 | Garanzia: durata, cosa copre e cosa no, per scritto | Sezione nascosta |
 | 5 | Carfax: report su tutte le auto o solo su richiesta? Chi lo paga? | Badge e link solo sulle auto con report caricato |
 | 7 | Siti di riferimento: nomi esatti (dalla trascrizione non si capiscono) | Nessuno |
-| 8 | Recensioni: chi è sul Google Business Profile? Elenco dei vecchi clienti a cui chiederle | Sezione recensioni con segnaposto, nessuna recensione finta |
+| 8 | Recensioni: chi è sul Google Business Profile? Elenco dei vecchi clienti a cui chiederle | Nessuna sezione recensioni in home: tolta su richiesta di Giuseppe il 21/12/2026. Si rimette quando il profilo Google ha recensioni vere |
 | 9 | Diamo del tu o del lei? | Tu |
 | 10 | "Promozione del mese": la vuole? | No |
 | 11 | Webhook dell'app TAC: endpoint e campi attesi | Lead salvati solo in Supabase, invio pronto ma spento |

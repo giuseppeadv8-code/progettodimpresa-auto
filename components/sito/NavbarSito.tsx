@@ -4,12 +4,10 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Component as NavbarFluttuante, type NavItem } from "@/components/ui/floating-glassmorphic-navbar-with-morphing-pill-indicator";
 import simbolo from "@/public/brand/simbolo-p.png";
-import { IconaWhatsapp } from "./IconaWhatsapp";
 
 const VOCI: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Auto", href: "/auto" },
-  { label: "Valuta la tua auto", href: "/valuta-la-tua-auto" },
   { label: "Contatti", href: "/contatti" },
 ];
 
@@ -19,17 +17,17 @@ function voceAttiva(pathname: string): string {
   return VOCI.find((v) => v.href !== "/" && pathname.startsWith(v.href))?.href ?? "";
 }
 
-/** Navbar del sito: marchio, Home/Auto/Valuta/Contatti e pulsante WhatsApp (o Contatti se il numero manca). */
-export function NavbarSito({
-  marchio,
-  sottotitolo,
-  whatsappHref,
-}: {
-  marchio: string;
-  sottotitolo: string;
-  whatsappHref: string | null;
-}) {
+const VALUTA = "/valuta-la-tua-auto";
+
+/**
+ * Navbar del sito: marchio, Home/Auto/Contatti e il pulsante evidenziato "Valuta la tua auto"
+ * (Giuseppe 21/12/2026: prende il posto di WhatsApp, che diventa il widget in basso a destra).
+ * Torna secondario dove il giallo è già dell'azione principale della pagina (un solo giallo per schermata):
+ * sulla valutazione è del form, sulla scheda auto è di "Chiedi informazioni".
+ */
+export function NavbarSito({ marchio, sottotitolo }: { marchio: string; sottotitolo: string }) {
   const pathname = usePathname();
+  const secondario = pathname.startsWith(VALUTA) || /^\/auto\/[^/]+/.test(pathname);
   return (
     <NavbarFluttuante
       position="sticky"
@@ -39,10 +37,10 @@ export function NavbarSito({
       brandIcon={<Image src={simbolo} alt="" priority className="h-8 w-auto" sizes="32px" />}
       navItems={VOCI}
       activeHref={voceAttiva(pathname)}
-      ctaLabel={whatsappHref ? "WhatsApp" : "Scrivici"}
-      ctaIcon={whatsappHref ? <IconaWhatsapp className="size-4" /> : undefined}
-      ctaHref={whatsappHref ?? "/contatti"}
-      ctaVariant="secondario"
+      ctaLabel="Valuta la tua auto"
+      ctaLabelBreve="Valuta auto"
+      ctaHref={VALUTA}
+      ctaVariant={secondario ? "secondario" : "primario"}
     />
   );
 }

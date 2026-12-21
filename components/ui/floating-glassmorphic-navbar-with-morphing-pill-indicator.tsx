@@ -34,6 +34,8 @@ export interface ComponentProps {
   brandTagline?: string;
   navItems: NavItem[];
   ctaLabel: string;
+  /** Se c'è, su telefono il pulsante resta nella barra con questo testo corto (oltre che nel menu). */
+  ctaLabelBreve?: string;
   /** "primario" giallo pieno; "secondario" con il bordo (per WhatsApp: il giallo resta all'azione della pagina). */
   ctaVariant?: "primario" | "secondario";
   /** Icona davanti al testo del pulsante. */
@@ -141,6 +143,7 @@ export function Component({
   brandTagline,
   navItems,
   ctaLabel,
+  ctaLabelBreve,
   ctaIcon,
   ctaVariant = "primario",
   ctaHref,
@@ -239,11 +242,11 @@ export function Component({
       ? "bg-accent text-nero hover:bg-accent-hover"
       : "border border-border-strong text-text hover:border-muted hover:bg-card");
 
-  const cta = (extra: string, dopo?: () => void) => {
+  const cta = (extra: string, dopo?: () => void, etichetta = ctaLabel) => {
     const contenuto = (
       <>
         {ctaIcon}
-        {ctaLabel}
+        {etichetta}
       </>
     );
     if (ctaHref && esterno(ctaHref)) {
@@ -327,6 +330,14 @@ export function Component({
 
           {/* Pulsante, da tablet in su */}
           {cta("hidden md:inline-flex")}
+
+          {/* Pulsante corto, su telefono: resta visibile senza aprire il menu */}
+          {ctaLabelBreve &&
+            cta(
+              cn("ml-auto inline-flex h-9 whitespace-nowrap px-3 text-[0.8125rem] md:hidden", open && "invisible"),
+              undefined,
+              ctaLabelBreve,
+            )}
 
           {/* Menu, su telefono */}
           <button

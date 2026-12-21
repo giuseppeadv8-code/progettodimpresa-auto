@@ -375,6 +375,8 @@
   font-weight: 700;
   line-height: 0.85;
   letter-spacing: -0.04em;
+  /* Con lettere così strette lo spazio normale sparisce: le parole sembrano attaccate (Giuseppe 21/12/2026). */
+  word-spacing: 0.2em;
   text-align: center;
   text-transform: uppercase;
   white-space: nowrap;
