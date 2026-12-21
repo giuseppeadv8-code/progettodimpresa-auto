@@ -443,126 +443,168 @@
 }
 
 /*
- * Pulsante "Valuta la tua auto" della navbar: effetto avvio motore (components/ui/link-avvio.tsx, Giuseppe 21/12/2026).
- * Ripreso dall'accensione del PlugButton di movin.design, con i colori del brand.
- * Sequenza di circa 1,1 s quando il link ha [data-avvio]:
- *   0–0,45 s  la spia sfarfalla come al giro della chiave;
- *   0,4 s     scossone: il motore parte;
- *   0,1–1,1 s una linea di luce fa il giro del bordo, come la lancetta del contagiri.
- * Poi resta [data-acceso]: spia accesa, pulsante giallo come sempre.
+ * Pulsante "Valuta la tua auto" della navbar: luce che gira sul bordo (Giuseppe 21/12/2026,
+ * ripreso dallo ShinyButton di 21st.dev con i colori del brand).
+ * Fondo grafite e testo bianco; una scia gialla con un riflesso chiaro fa il giro del bordo ogni 3 s.
+ * Al passaggio del mouse o al focus la scia si allarga, gira più svelta e dal basso sale un bagliore giallo.
+ * Classe .pulsante-luce, usata dalla variante "luce" della navbar (components/ui/floating-glassmorphic-navbar-…).
  */
-@property --angolo-avvio {
+@property --luce-angolo {
   syntax: "<angle>";
+  initial-value: 0deg;
   inherits: false;
-  initial-value: 90deg;
+}
+@property --luce-scarto {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@property --luce-ampiezza {
+  syntax: "<percentage>";
+  initial-value: 5%;
+  inherits: false;
+}
+/* il valore iniziale non può usare var(): è il --bianco del brand */
+@property --luce-riflesso {
+  syntax: "<color>";
+  initial-value: #f2f2f2;
+  inherits: false;
 }
 
-.avvio-motore {
-  position: relative;
+.pulsante-luce {
   isolation: isolate;
-  overflow: hidden;
-}
-
-/* La spia: anello nero sul giallo, dentro una luce che si accende. */
-.avvio-motore__spia {
   position: relative;
-  flex: none;
-  width: 0.75rem;
-  height: 0.75rem;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--nero) 88%, transparent);
-  box-shadow: 0 0 0 1.5px var(--nero);
+  overflow: hidden;
+  border: 1px solid transparent;
+  color: var(--bianco);
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    conic-gradient(
+        from calc(var(--luce-angolo) - var(--luce-scarto)),
+        transparent,
+        var(--accent) var(--luce-ampiezza),
+        var(--luce-riflesso) calc(var(--luce-ampiezza) * 2),
+        var(--accent) calc(var(--luce-ampiezza) * 3),
+        transparent calc(var(--luce-ampiezza) * 4)
+      )
+      border-box;
+  box-shadow: inset 0 0 0 1px var(--border);
+  transition: 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  transition-property: --luce-scarto, --luce-ampiezza, --luce-riflesso;
 }
 
-.avvio-motore__luce {
+.pulsante-luce::before,
+.pulsante-luce::after,
+.pulsante-luce > span::before {
+  content: "";
+  pointer-events: none;
   position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  opacity: 0;
-  background: radial-gradient(circle at 50% 45%, var(--bianco) 0 45%, color-mix(in srgb, var(--bianco) 60%, var(--accent)) 100%);
-  box-shadow: 0 0 7px 2px color-mix(in srgb, var(--bianco) 80%, transparent);
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  translate: -50% -50%;
+  z-index: -1;
 }
 
-.avvio-motore[data-acceso] .avvio-motore__luce {
+.pulsante-luce:active {
+  translate: 0 1px;
+}
+
+/* Puntini chiari che seguono la scia. */
+.pulsante-luce::before {
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+  background: radial-gradient(circle at 2px 2px, var(--bianco) 0.5px, transparent 0) padding-box;
+  background-size: 4px 4px;
+  background-repeat: space;
+  mask-image: conic-gradient(from calc(var(--luce-angolo) + 45deg), black, transparent 10% 90%, black);
+  border-radius: inherit;
+  opacity: 0.3;
+}
+
+/* Riflesso giallo che ruota dentro il pulsante. */
+.pulsante-luce::after {
+  width: 100%;
+  aspect-ratio: 1;
+  background: linear-gradient(-50deg, transparent, var(--accent), transparent);
+  mask-image: radial-gradient(circle at bottom, transparent 40%, black);
+  opacity: 0.5;
+}
+
+/* Bagliore dal basso, solo al passaggio del mouse o al focus. */
+.pulsante-luce > span::before {
+  width: calc(100% + 1rem);
+  height: calc(100% + 1rem);
+  box-shadow: inset 0 -1ex 2rem 4px var(--accent);
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  animation: luce-respiro 4.5s linear infinite;
+}
+
+.pulsante-luce,
+.pulsante-luce::before {
+  animation:
+    luce-giro 3s linear infinite,
+    luce-giro 7.5s linear infinite reverse paused;
+  animation-composition: add;
+}
+
+.pulsante-luce::after {
+  animation:
+    luce-ruota 3s linear infinite,
+    luce-ruota 7.5s linear infinite reverse paused;
+  animation-composition: add;
+}
+
+.pulsante-luce:is(:hover, :focus-visible) {
+  --luce-ampiezza: 20%;
+  --luce-scarto: 95deg;
+  --luce-riflesso: color-mix(in srgb, var(--accent) 55%, var(--bianco));
+}
+
+.pulsante-luce:is(:hover, :focus-visible),
+.pulsante-luce:is(:hover, :focus-visible)::before,
+.pulsante-luce:is(:hover, :focus-visible)::after {
+  animation-play-state: running;
+}
+
+.pulsante-luce:is(:hover, :focus-visible) > span::before {
   opacity: 1;
 }
 
-/* La linea che fa il giro del bordo: un conic-gradient mascherato a una cornice da 1,5 px. */
-.avvio-motore__bordo {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  padding: 2px;
-  pointer-events: none;
-  opacity: 0;
-  background: conic-gradient(
-    from var(--angolo-avvio),
-    transparent 0 55%,
-    var(--bianco) 74%,
-    transparent 88%
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
+@keyframes luce-giro {
+  to {
+    --luce-angolo: 360deg;
+  }
 }
 
-.avvio-motore[data-avvio] {
-  animation:
-    avvio-scossone 0.32s ease-out 0.4s both,
-    avvio-lampo 0.7s ease-out 0.4s both;
+@keyframes luce-ruota {
+  to {
+    rotate: 360deg;
+  }
 }
 
-.avvio-motore[data-avvio] .avvio-motore__luce {
-  animation: avvio-spia 0.45s linear both;
+@keyframes luce-respiro {
+  from,
+  to {
+    scale: 1;
+  }
+  50% {
+    scale: 1.2;
+  }
 }
 
-.avvio-motore[data-avvio] .avvio-motore__bordo {
-  animation: avvio-giro 1s cubic-bezier(0.35, 0.6, 0.4, 1) 0.1s both;
-}
-
-@keyframes avvio-spia {
-  0% { opacity: 0; }
-  6% { opacity: 0.75; }
-  11% { opacity: 0.15; }
-  19% { opacity: 0.85; }
-  26% { opacity: 0.4; }
-  42% { opacity: 0.8; }
-  100% { opacity: 1; }
-}
-
-@keyframes avvio-scossone {
-  0% { translate: 0 0; }
-  25% { translate: -2.5px 0; }
-  50% { translate: 0.8px 0; }
-  68% { translate: -0.5px 0; }
-  84% { translate: 0.4px 0; }
-  100% { translate: 0 0; }
-}
-
-/* Il quadro si illumina un attimo quando il motore prende. */
-@keyframes avvio-lampo {
-  0% { filter: brightness(1); }
-  18% { filter: brightness(1.18); }
-  100% { filter: brightness(1); }
-}
-
-@keyframes avvio-giro {
-  0% { opacity: 0; --angolo-avvio: 90deg; }
-  14% { opacity: 1; }
-  78% { opacity: 1; }
-  100% { opacity: 0; --angolo-avvio: 450deg; }
-}
-
-/* Movimento ridotto: niente animazioni, motore già acceso. */
+/* Movimento ridotto: la scia resta ferma sul bordo, niente bagliore. */
 @media (prefers-reduced-motion: reduce) {
-  .avvio-motore,
-  .avvio-motore * {
+  .pulsante-luce,
+  .pulsante-luce::before,
+  .pulsante-luce::after,
+  .pulsante-luce > span::before {
     animation: none !important;
   }
-  .avvio-motore__luce {
-    opacity: 1;
+  .pulsante-luce {
+    transition: none;
+  }
+  .pulsante-luce:is(:hover, :focus-visible) > span::before {
+    opacity: 0;
   }
 }

@@ -13,7 +13,6 @@
  */
 
 import Link from "next/link";
-import { LinkAvvio } from "./link-avvio";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -37,10 +36,11 @@ export interface ComponentProps {
   ctaLabel: string;
   /** Se c'è, su telefono il pulsante resta nella barra con questo testo corto (oltre che nel menu). */
   ctaLabelBreve?: string;
-  /** Effetto "avvio motore" sul pulsante (solo link interno, variante primaria): components/ui/link-avvio.tsx. */
-  ctaAvvio?: boolean;
-  /** "primario" giallo pieno; "secondario" con il bordo (per WhatsApp: il giallo resta all'azione della pagina). */
-  ctaVariant?: "primario" | "secondario";
+  /**
+   * "primario" giallo pieno; "secondario" con il bordo (il giallo resta all'azione della pagina);
+   * "luce" grafite con una luce gialla che gira sul bordo (.pulsante-luce in app/globals.css).
+   */
+  ctaVariant?: "primario" | "secondario" | "luce";
   /** Icona davanti al testo del pulsante. */
   ctaIcon?: ReactNode;
   /** Se c'è, il pulsante è un link. Gli URL esterni si aprono in una nuova scheda. */
@@ -147,7 +147,6 @@ export function Component({
   navItems,
   ctaLabel,
   ctaLabelBreve,
-  ctaAvvio = false,
   ctaIcon,
   ctaVariant = "primario",
   ctaHref,
@@ -244,27 +243,29 @@ export function Component({
     "h-10 items-center justify-center gap-2 rounded-md px-4 text-sm font-bold outline-none transition-[background-color,border-color] duration-200 focus-visible:ring-2 focus-visible:ring-accent-testo focus-visible:ring-offset-2 focus-visible:ring-offset-bg " +
     (ctaVariant === "primario"
       ? "bg-accent text-nero hover:bg-accent-hover"
-      : "border border-border-strong text-text hover:border-muted hover:bg-card");
+      : ctaVariant === "luce"
+        ? "pulsante-luce"
+        : "border border-border-strong text-text hover:border-muted hover:bg-card");
 
   const cta = (extra: string, dopo?: () => void, etichetta = ctaLabel) => {
-    const contenuto = (
-      <>
-        {ctaIcon}
-        {etichetta}
-      </>
-    );
+    const contenuto =
+      ctaVariant === "luce" ? (
+        // .pulsante-luce > span porta il bagliore al passaggio del mouse
+        <span className="inline-flex items-center gap-2">
+          {ctaIcon}
+          {etichetta}
+        </span>
+      ) : (
+        <>
+          {ctaIcon}
+          {etichetta}
+        </>
+      );
     if (ctaHref && esterno(ctaHref)) {
       return (
         <a href={ctaHref} target="_blank" rel="noopener" onClick={dopo} className={cn(ctaClasses, extra)}>
           {contenuto}
         </a>
-      );
-    }
-    if (ctaHref && ctaAvvio && ctaVariant === "primario") {
-      return (
-        <LinkAvvio href={ctaHref} onClick={dopo} className={cn(ctaClasses, extra)}>
-          {contenuto}
-        </LinkAvvio>
       );
     }
     if (ctaHref) {
