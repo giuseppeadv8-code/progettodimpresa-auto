@@ -307,6 +307,7 @@ Pieni, corti, da toccare col pollice.
   - Al passaggio del mouse una pillola grafite con angoli da 6 px scorre sulla voce indicata; la voce attiva ha un puntino giallo.
   - Simbolo P più "Progettodimpresa", con il sottotitolo in giallo a 0.625rem.
   - Il pulsante della navbar è **"Valuta la tua auto"**, giallo (Giuseppe 21/12/2026); su telefono resta nella barra come "Valuta auto". Diventa secondario sulla scheda auto e sulla valutazione, dove il giallo è già dell'azione della pagina.
+  - Quando è giallo ha l'effetto **avvio motore** (`components/ui/link-avvio.tsx`, blocco `.avvio-motore` in `globals.css`, 21/12/2026): la spia sfarfalla e si accende, il pulsante ha uno scossone e un lampo, e una linea chiara fa il giro del bordo come la lancetta del contagiri. Dura circa 1,1 s. Parte una volta poco dopo l'apertura e di nuovo al passaggio del mouse o al focus; il clic non aspetta l'animazione. Con il movimento ridotto la spia è accesa e non si muove nulla. È l'unico movimento che parte da solo nella barra.
   - WhatsApp non è più nella navbar: è un **widget fisso in basso a destra** (`components/sito/WidgetWhatsapp.tsx`), grafite con bordo linea forte e mai verde pieno. Il messaggio già scritto contiene il link della pagina. Sulla scheda auto da telefono non compare, perché c'è la barra fissa con il suo WhatsApp.
   - Su telefono il menu si apre in un pannello nero carbone con angoli da 8 px.
 - **Header admin:** 56 px, logo compatto senza sottotitolo, schede "Auto" e "Contatti ricevuti" con la voce attiva su fondo grafite.

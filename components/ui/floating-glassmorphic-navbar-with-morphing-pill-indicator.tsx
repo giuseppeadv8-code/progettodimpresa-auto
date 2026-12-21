@@ -13,6 +13,7 @@
  */
 
 import Link from "next/link";
+import { LinkAvvio } from "./link-avvio";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -36,6 +37,8 @@ export interface ComponentProps {
   ctaLabel: string;
   /** Se c'è, su telefono il pulsante resta nella barra con questo testo corto (oltre che nel menu). */
   ctaLabelBreve?: string;
+  /** Effetto "avvio motore" sul pulsante (solo link interno, variante primaria): components/ui/link-avvio.tsx. */
+  ctaAvvio?: boolean;
   /** "primario" giallo pieno; "secondario" con il bordo (per WhatsApp: il giallo resta all'azione della pagina). */
   ctaVariant?: "primario" | "secondario";
   /** Icona davanti al testo del pulsante. */
@@ -144,6 +147,7 @@ export function Component({
   navItems,
   ctaLabel,
   ctaLabelBreve,
+  ctaAvvio = false,
   ctaIcon,
   ctaVariant = "primario",
   ctaHref,
@@ -254,6 +258,13 @@ export function Component({
         <a href={ctaHref} target="_blank" rel="noopener" onClick={dopo} className={cn(ctaClasses, extra)}>
           {contenuto}
         </a>
+      );
+    }
+    if (ctaHref && ctaAvvio && ctaVariant === "primario") {
+      return (
+        <LinkAvvio href={ctaHref} onClick={dopo} className={cn(ctaClasses, extra)}>
+          {contenuto}
+        </LinkAvvio>
       );
     }
     if (ctaHref) {

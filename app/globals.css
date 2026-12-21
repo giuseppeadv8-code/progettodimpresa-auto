@@ -441,3 +441,128 @@
     height: min(86svh, 56rem);
   }
 }
+
+/*
+ * Pulsante "Valuta la tua auto" della navbar: effetto avvio motore (components/ui/link-avvio.tsx, Giuseppe 21/12/2026).
+ * Ripreso dall'accensione del PlugButton di movin.design, con i colori del brand.
+ * Sequenza di circa 1,1 s quando il link ha [data-avvio]:
+ *   0–0,45 s  la spia sfarfalla come al giro della chiave;
+ *   0,4 s     scossone: il motore parte;
+ *   0,1–1,1 s una linea di luce fa il giro del bordo, come la lancetta del contagiri.
+ * Poi resta [data-acceso]: spia accesa, pulsante giallo come sempre.
+ */
+@property --angolo-avvio {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 90deg;
+}
+
+.avvio-motore {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* La spia: anello nero sul giallo, dentro una luce che si accende. */
+.avvio-motore__spia {
+  position: relative;
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--nero) 88%, transparent);
+  box-shadow: 0 0 0 1.5px var(--nero);
+}
+
+.avvio-motore__luce {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 45%, var(--bianco) 0 45%, color-mix(in srgb, var(--bianco) 60%, var(--accent)) 100%);
+  box-shadow: 0 0 7px 2px color-mix(in srgb, var(--bianco) 80%, transparent);
+}
+
+.avvio-motore[data-acceso] .avvio-motore__luce {
+  opacity: 1;
+}
+
+/* La linea che fa il giro del bordo: un conic-gradient mascherato a una cornice da 1,5 px. */
+.avvio-motore__bordo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 2px;
+  pointer-events: none;
+  opacity: 0;
+  background: conic-gradient(
+    from var(--angolo-avvio),
+    transparent 0 55%,
+    var(--bianco) 74%,
+    transparent 88%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.avvio-motore[data-avvio] {
+  animation:
+    avvio-scossone 0.32s ease-out 0.4s both,
+    avvio-lampo 0.7s ease-out 0.4s both;
+}
+
+.avvio-motore[data-avvio] .avvio-motore__luce {
+  animation: avvio-spia 0.45s linear both;
+}
+
+.avvio-motore[data-avvio] .avvio-motore__bordo {
+  animation: avvio-giro 1s cubic-bezier(0.35, 0.6, 0.4, 1) 0.1s both;
+}
+
+@keyframes avvio-spia {
+  0% { opacity: 0; }
+  6% { opacity: 0.75; }
+  11% { opacity: 0.15; }
+  19% { opacity: 0.85; }
+  26% { opacity: 0.4; }
+  42% { opacity: 0.8; }
+  100% { opacity: 1; }
+}
+
+@keyframes avvio-scossone {
+  0% { translate: 0 0; }
+  25% { translate: -2.5px 0; }
+  50% { translate: 0.8px 0; }
+  68% { translate: -0.5px 0; }
+  84% { translate: 0.4px 0; }
+  100% { translate: 0 0; }
+}
+
+/* Il quadro si illumina un attimo quando il motore prende. */
+@keyframes avvio-lampo {
+  0% { filter: brightness(1); }
+  18% { filter: brightness(1.18); }
+  100% { filter: brightness(1); }
+}
+
+@keyframes avvio-giro {
+  0% { opacity: 0; --angolo-avvio: 90deg; }
+  14% { opacity: 1; }
+  78% { opacity: 1; }
+  100% { opacity: 0; --angolo-avvio: 450deg; }
+}
+
+/* Movimento ridotto: niente animazioni, motore già acceso. */
+@media (prefers-reduced-motion: reduce) {
+  .avvio-motore,
+  .avvio-motore * {
+    animation: none !important;
+  }
+  .avvio-motore__luce {
+    opacity: 1;
+  }
+}

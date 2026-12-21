@@ -39,6 +39,7 @@ export function NavbarSito({ marchio, sottotitolo }: { marchio: string; sottotit
       activeHref={voceAttiva(pathname)}
       ctaLabel="Valuta la tua auto"
       ctaLabelBreve="Valuta auto"
+      ctaAvvio
       ctaHref={VALUTA}
       ctaVariant={secondario ? "secondario" : "primario"}
     />
