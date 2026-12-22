@@ -5,8 +5,9 @@
 export const AZIENDA = {
   ragioneSociale: "Progetto d'Impresa SRLS",
   /** Titolo del sito (tab del browser, anteprime condivise, Google). */
-  titolo: "Progetto d'Impresa Automotive", // nome del sito (Giuseppe, 30/11/2026)
-  marchio: "Progetto d'Impresa",
+  titolo: "Progettodimpresa Automotive", // nome del sito (Giuseppe, 30/11/2026)
+  /** Il marchio si scrive tutto attaccato, come nel logo (Giuseppe, 22/12/2026). Il nome legale resta ragioneSociale. */
+  marchio: "Progettodimpresa",
   sottotitolo: "Automotive",
   referente: "Alessio Iovino",
   citta: "Alcamo",
